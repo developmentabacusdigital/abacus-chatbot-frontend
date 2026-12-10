@@ -1752,12 +1752,10 @@
           if (msg.suggestions && msg.suggestions.length > 0 && idx === AppState.messages.length - 1) {
             suggestionsHtml = `
               <div class="abacus-suggestions-pills-wrap">
-                ${msg.suggestions.map((s, sIdx) => {
+                ${msg.suggestions.map((s) => {
                   const sText = typeof s === 'string' ? s : (s.text || '');
-                  const sIcon = typeof s === 'object' && s.icon ? s.icon : (sIdx === 0 ? 'checklist' : (sIdx === 1 ? 'square' : 'sparkle'));
                   return `
                     <div class="abacus-suggestion-pill-item" data-suggestion="${escapeHtml(sText)}">
-                      <span class="abacus-pill-left-icon">${getSuggestionIconSvg(sIcon)}</span>
                       <span class="abacus-pill-text">${escapeHtml(sText)}</span>
                       <span class="abacus-pill-arrow"><svg class="abacus-pill-arrow-svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
                     </div>

@@ -1877,10 +1877,9 @@
 #abacus-chatbot-root .abacus-chat-body {
   position: relative;
   width: 100%;
-  height: 100%;
-  flex: 1;
+  flex: 1 1 0%;
   min-height: 0;
-  padding: 4px 18px 110px 18px !important;
+  padding: 4px 18px 16px 18px !important;
   overflow-y: auto;
   overflow-x: hidden;
   display: flex;
@@ -2177,17 +2176,18 @@
    6. FLOATING PILL COMPOSER (EXACT MATCH TO USER REFERENCE IMAGE)
    -------------------------------------------------------------------------- */
 #abacus-chatbot-root .abacus-floating-dock-wrap {
-  position: absolute !important;
-  bottom: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
+  position: relative !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  flex-shrink: 0 !important;
   width: 100% !important;
   display: flex !important;
   flex-direction: column !important;
   z-index: 25 !important;
   pointer-events: none !important;
-  padding: 8px 14px 12px 14px !important;
-  background: linear-gradient(to top, #f1f6fd 80%, rgba(241, 246, 253, 0) 100%) !important;
+  padding: 12px 14px 14px 14px !important;
+  background: transparent !important;
   box-sizing: border-box !important;
 }
 
@@ -3467,12 +3467,13 @@
 
 /* Floating Composer Dock Matching Reference */
 .abacus-floating-dock-wrap {
-  position: absolute !important;
-  bottom: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  padding: 8px 14px 12px 14px !important;
-  background: linear-gradient(to top, #f1f6fd 80%, rgba(241, 246, 253, 0) 100%) !important;
+  position: relative !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  flex-shrink: 0 !important;
+  padding: 12px 14px 14px 14px !important;
+  background: transparent !important;
   z-index: 25 !important;
   pointer-events: none !important;
   box-sizing: border-box !important;
@@ -3700,12 +3701,13 @@
   }
 
   .abacus-chat-body {
-    padding: 4px 14px 110px 14px !important;
+    padding: 4px 14px 14px 14px !important;
   }
 
   #abacus-chatbot-root .abacus-floating-dock-wrap {
-    bottom: 0 !important;
-    padding: 8px 12px 12px 12px !important;
+    position: relative !important;
+    bottom: auto !important;
+    padding: 10px 12px 12px 12px !important;
   }
 
   .abacus-history-view,

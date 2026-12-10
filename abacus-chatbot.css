@@ -3535,6 +3535,11 @@
 
 .abacus-dock-textarea::placeholder {
   color: #94a3b8 !important;
+  transition: opacity 0.28s ease;
+}
+
+.abacus-dock-textarea.abacus-placeholder-fading::placeholder {
+  opacity: 0 !important;
 }
 
 .abacus-composer-toolbar {

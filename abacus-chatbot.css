@@ -1,0 +1,3943 @@
+/* ==========================================================================
+   ABACUS DIGITAL CHATBOT WIDGET - CLEAN WHITE & ULTRA-SMOOTH DESIGN
+   Minimalist, luminous light UI inspired by modern editorial & mobile design
+   Self-contained, conflict-free, zero dependencies
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --abc-primary: #007def;
+  --abc-primary-hover: #0068cc;
+  --abc-primary-subtle: rgba(0, 125, 239, 0.08);
+  --abc-secondary: #4f46e5;
+
+  /* Clean White Aesthetic Tokens */
+  --abc-bg-window: #f7f9fb;
+  --abc-surface-card: #ffffff;
+  --abc-surface-header: #ffffff;
+  --abc-surface-dock: rgba(244, 245, 248, 0.94);
+  --abc-border: rgba(0, 0, 0, 0.06);
+  --abc-border-subtle: rgba(0, 0, 0, 0.04);
+  --abc-timeline-spine: #e3e7ee;
+
+  --abc-text-primary: #18191c;
+  --abc-text-secondary: #4a5260;
+  --abc-text-muted: #8c94a2;
+
+  --abc-accent-red: #ef4444;
+  --abc-online-emerald: #10b981;
+  --abc-dot-orange: #f97316;
+  --abc-accent-purple: #8b5cf6;
+
+  /* Reference Spec Tokens (Matches Search Sticky Bar Image) */
+  --abc-sticky-border: #7c9ebc;
+  --abc-sticky-border-hover: #5d87ab;
+  --abc-sticky-btn-bg: #007def;
+  --abc-sticky-btn-hover: #006fe0;
+  --abc-sticky-btn-active: #0056b3;
+  --abc-coral-sparkle: #eb4842;
+  --abc-font-serif: 'Newsreader', 'Lora', 'Playfair Display', Georgia, 'Times New Roman', serif;
+
+  --abc-font-display: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --abc-font-body: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --abc-radius-widget: 5px;
+  --abc-radius-bubble: 10px;
+  --abc-shadow-card: 0 24px 70px -8px rgba(15, 23, 42, 0.12), 0 4px 16px -2px rgba(0, 0, 0, 0.04);
+  --abc-shadow-launcher: 0 12px 35px -4px rgba(0, 0, 0, 0.14), 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Base Container - Stays Fixed on All Pages (Centered Sticky Bar by Default) */
+#abacus-chatbot-root {
+  position: fixed !important;
+  bottom: 24px !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 999999 !important;
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+  box-sizing: border-box;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  pointer-events: none !important;
+  padding: 0 16px !important;
+}
+
+#abacus-chatbot-root.abacus-align-right {
+  left: auto !important;
+  right: 24px !important;
+  align-items: flex-end !important;
+  padding: 0 !important;
+}
+
+#abacus-chatbot-root,
+#abacus-chatbot-root *,
+#abacus-chatbot-root *::before,
+#abacus-chatbot-root *::after {
+  box-sizing: border-box !important;
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:where(#abacus-chatbot-root) button {
+  font-family: inherit !important;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  outline: none;
+  box-shadow: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+:where(#abacus-chatbot-root) textarea,
+:where(#abacus-chatbot-root) input {
+  font-family: inherit !important;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#abacus-chatbot-root a {
+  text-decoration: none;
+}
+
+#abacus-chatbot-root input,
+#abacus-chatbot-root button,
+#abacus-chatbot-root textarea,
+#abacus-chatbot-root select,
+#abacus-chatbot-root p,
+#abacus-chatbot-root span,
+#abacus-chatbot-root div,
+#abacus-chatbot-root h1,
+#abacus-chatbot-root h2,
+#abacus-chatbot-root h3,
+#abacus-chatbot-root h4,
+#abacus-chatbot-root a,
+#abacus-chatbot-root label,
+#abacus-chatbot-root strong,
+#abacus-chatbot-root em {
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+:where(#abacus-chatbot-root) h1,
+:where(#abacus-chatbot-root) h2,
+:where(#abacus-chatbot-root) h3,
+:where(#abacus-chatbot-root) p,
+:where(#abacus-chatbot-root) ul,
+:where(#abacus-chatbot-root) ol,
+:where(#abacus-chatbot-root) li {
+  margin: 0;
+  padding: 0;
+}
+
+/* --------------------------------------------------------------------------
+   1. CHATBOT STICKY BAR (EXACT SPEC MATCH TO USER REFERENCE IMAGE)
+   - Border: 1.5px solid #7c9ebc (soft slate-blue outline)
+   - Rounded corners: 12px border-radius
+   - Coral red 4-point sparkle icon with bottom-left red dot
+   - Editorial serif placeholder: "Search our expertise" (Newsreader / Lora / Georgia)
+   - Abacus Blue button (#007def) with realistic 3D paper airplane
+   -------------------------------------------------------------------------- */
+.abacus-sticky-bar-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  pointer-events: auto;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+}
+
+/* 1. Ambient Breathing Ethereal Aura in Abacus Blue behind the Sticky Bar */
+.abacus-sticky-bar-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 15px;
+  background: radial-gradient(ellipse at center, rgba(0, 125, 239, 0.35) 0%, rgba(0, 229, 255, 0.18) 50%, rgba(0, 125, 239, 0) 75%);
+  filter: blur(10px);
+  opacity: 0.8;
+  pointer-events: none;
+  z-index: -1;
+  animation: abacus-aura-breathing-light 3.2s ease-in-out infinite;
+  transition: opacity 0.35s ease, filter 0.35s ease;
+}
+
+@keyframes abacus-aura-breathing-light {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.99);
+    filter: blur(8px);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.01);
+    filter: blur(14px);
+  }
+}
+
+/* 2. Chatbot Sticky Bar with Rhythmic Abacus Blue Breathing Light */
+.abacus-sticky-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 48px;
+  background: #ffffff;
+  border: 1.5px solid var(--abc-sticky-border);
+  border-radius: 12px;
+  padding: 4px 6px 4px 18px;
+  box-shadow: 0 4px 16px -2px rgba(0, 125, 239, 0.12), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
+  gap: 14px;
+  cursor: text;
+  box-sizing: border-box;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  animation: abacus-bar-breathing-light 3.2s ease-in-out infinite;
+}
+
+/* Breathing Light in Abacus Blue (#007def) Keyframe Cycle */
+@keyframes abacus-bar-breathing-light {
+  0%, 100% {
+    border-color: rgba(0, 125, 239, 0.35);
+    box-shadow: 
+      0 2px 10px -1px rgba(0, 125, 239, 0.15),
+      0 0 0 1px rgba(0, 125, 239, 0.20),
+      0 0 12px 2px rgba(0, 125, 239, 0.20);
+  }
+  50% {
+    border-color: rgba(0, 125, 239, 0.85);
+    box-shadow: 
+      0 4px 16px -1px rgba(0, 125, 239, 0.22),
+      0 0 0 2px rgba(0, 229, 255, 0.45),
+      0 0 20px 4px rgba(0, 125, 239, 0.35);
+  }
+}
+
+.abacus-sticky-bar:hover:not(:focus-within):not(.abacus-breathe-stopped) {
+  border-color: var(--abc-primary);
+  box-shadow: 
+    0 12px 36px -4px rgba(15, 23, 42, 0.12),
+    0 0 0 2px rgba(0, 229, 255, 0.40),
+    0 0 24px 4px rgba(0, 125, 239, 0.45);
+  transform: translateY(-1px);
+}
+
+/* 3. STOP THE BREATHING LIGHT WHEN CLICKED TO WRITE OR FOCUSED */
+.abacus-sticky-bar:focus-within,
+.abacus-sticky-bar.abacus-breathe-stopped {
+  animation: none !important;
+  border-color: var(--abc-primary) !important;
+  box-shadow: 0 12px 35px -4px rgba(0, 125, 239, 0.22), 0 0 0 2px rgba(0, 125, 239, 0.15) !important;
+  transform: translateY(-1px);
+}
+
+.abacus-sticky-bar-wrapper:focus-within::before,
+.abacus-sticky-bar-wrapper.abacus-breathe-stopped::before {
+  opacity: 0 !important;
+  animation: none !important;
+}
+
+/* Hide Sticky Bar Completely When Chat Window is Open */
+#abacus-chatbot-root.abacus-open .abacus-sticky-bar-wrapper {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+#abacus-chatbot-root.abacus-open .abacus-sticky-bar {
+  display: none !important;
+}
+
+/* Minimalist Chat Bubble Icon (Without BG - Exact Match to User Request) */
+.abacus-sticky-sparkle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.abacus-sticky-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  cursor: pointer;
+  color: #cbcbcb;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
+}
+
+.abacus-minimal-chat-icon {
+  display: block;
+  width: 26px;
+  height: 26px;
+  stroke: #cbcbcb;
+  color: #cbcbcb;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.2s ease, filter 0.25s ease;
+}
+
+/* 3D Character Avatar on Searchbar Structure */
+.abacus-sticky-brand-logo {
+  display: block !important;
+  width: 28px !important;
+  height: 28px !important;
+  max-width: 30px !important;
+  max-height: 30px !important;
+  object-fit: contain !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  filter: none !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+.abacus-sticky-bar:hover .abacus-sticky-brand-logo,
+.abacus-sticky-sparkle:hover .abacus-sticky-brand-logo {
+  transform: scale(1.15) translateY(-1px) !important;
+  filter: none !important;
+}
+
+.abacus-sticky-bar:hover .abacus-minimal-chat-icon,
+#abacus-chatbot-root .abacus-floating-composer-dock:hover .abacus-minimal-chat-icon {
+  transform: scale(1.12);
+  filter: drop-shadow(0 2px 8px rgba(203, 203, 203, 0.45));
+}
+
+.abacus-sticky-sparkle svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+/* Input Field with Editorial Serif Typography */
+.abacus-sticky-input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  font-family: var(--abc-font-serif) !important;
+  font-size: 16.5px !important;
+  font-weight: 400 !important;
+  color: #4b5563 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.15px;
+}
+
+.abacus-sticky-input::placeholder {
+  font-family: var(--abc-font-serif) !important;
+  color: #555e6d !important;
+  opacity: 0.95;
+  font-weight: 400;
+}
+
+/* Right Abacus Blue Button with Realistic 3D Paper Airplane */
+#abacus-chatbot-root .abacus-sticky-btn {
+  width: 36px !important;
+  height: 36px !important;
+  background: var(--abc-sticky-btn-bg, #007def) !important;
+  background-image: linear-gradient(135deg, #0088ff 0%, #007def 55%, #0060d0 100%) !important;
+  border-radius: 8px !important;
+  border: none !important;
+  outline: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: #ffffff !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  box-shadow: 0 2px 8px rgba(0, 125, 239, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.25) inset !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  position: relative !important;
+  overflow: visible !important;
+}
+
+#abacus-chatbot-root .abacus-sticky-btn:hover {
+  background: var(--abc-sticky-btn-hover, #006fe0) !important;
+  background-image: linear-gradient(135deg, #1aa3ff 0%, #0084ff 55%, #006ae6 100%) !important;
+  transform: scale(1.06) !important;
+  box-shadow: 0 4px 16px rgba(0, 125, 239, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.4) inset !important;
+}
+
+/* Dynamic Active State: when user types in the bar */
+#abacus-chatbot-root .abacus-sticky-btn.abacus-btn-has-text {
+  background: linear-gradient(135deg, #0094ff 0%, #007def 50%, #0056c0 100%) !important;
+  box-shadow: 0 3px 14px rgba(0, 125, 239, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.35) inset !important;
+}
+
+#abacus-chatbot-root .abacus-sticky-btn.abacus-btn-has-text:hover {
+  background: linear-gradient(135deg, #26a8ff 0%, #0088ff 50%, #006ae6 100%) !important;
+  box-shadow: 0 5px 18px rgba(0, 125, 239, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.45) inset !important;
+}
+
+#abacus-chatbot-root .abacus-sticky-btn:active {
+  background: var(--abc-sticky-btn-active, #0056b3) !important;
+  background-image: linear-gradient(135deg, #0066cc 0%, #0052a3 100%) !important;
+  transform: scale(0.92) !important;
+  box-shadow: 0 1px 4px rgba(0, 125, 239, 0.3) !important;
+}
+
+/* Realistic Paper Airplane Icon & Flight Animation */
+#abacus-chatbot-root .abacus-sticky-plane-wrap {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+#abacus-chatbot-root .abacus-sticky-plane-img {
+  display: block !important;
+  width: 25px !important;
+  height: auto !important;
+  max-width: none !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  transform: translate(-0.5px, 0.5px) rotate(0deg) scale(1);
+  transform-origin: center center;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), filter 0.28s ease, opacity 0.25s ease !important;
+  filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.28)) !important;
+  will-change: transform, filter, opacity;
+  animation: abacus-plane-idle-glide 3.4s ease-in-out infinite !important;
+}
+
+/* 1. Ambient Thermal Drift Hover Animation */
+@keyframes abacus-plane-idle-glide {
+  0%, 100% {
+    transform: translate(-0.5px, 0.5px) rotate(0deg);
+  }
+  50% {
+    transform: translate(-0.5px, -1.8px) rotate(2.5deg);
+    filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.35));
+  }
+}
+
+/* 2. Ready for Launch State (when input has text) */
+#abacus-chatbot-root .abacus-sticky-btn.abacus-btn-has-text .abacus-sticky-plane-img {
+  animation: abacus-plane-ready-pulse 2.2s ease-in-out infinite !important;
+  filter: drop-shadow(0 2px 6px rgba(0, 30, 80, 0.38)) !important;
+}
+
+@keyframes abacus-plane-ready-pulse {
+  0%, 100% {
+    transform: translate(-0.5px, -0.5px) rotate(3deg) scale(1.04);
+  }
+  50% {
+    transform: translate(0px, -2.5px) rotate(5.5deg) scale(1.08);
+    filter: drop-shadow(0 4px 8px rgba(0, 30, 80, 0.45));
+  }
+}
+
+/* 3. Pre-Flight Lift on Hover */
+#abacus-chatbot-root .abacus-sticky-btn:hover .abacus-sticky-plane-img {
+  transform: translate(1px, -2px) rotate(7deg) scale(1.12) !important;
+  filter: drop-shadow(0 4px 9px rgba(15, 23, 42, 0.4)) !important;
+  animation: none !important;
+}
+
+/* 4. Slingshot Tension on Active Press */
+#abacus-chatbot-root .abacus-sticky-btn:active .abacus-sticky-plane-img {
+  transform: translate(-3px, 3px) rotate(-6deg) scale(0.92) !important;
+  filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.2)) !important;
+  animation: none !important;
+}
+
+/* Wind Slipstream Streak Line */
+#abacus-chatbot-root .abacus-plane-trail-line {
+  position: absolute !important;
+  left: 3px;
+  bottom: 7px;
+  width: 14px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8));
+  border-radius: 999px;
+  opacity: 0;
+  transform: rotate(-35deg) scaleX(0.2);
+  transform-origin: right center;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+#abacus-chatbot-root .abacus-sticky-btn:hover .abacus-plane-trail-line {
+  opacity: 0.85;
+  transform: rotate(-35deg) scaleX(1);
+}
+
+/* 5. Supersonic Flight Launch on Send / Submit */
+#abacus-chatbot-root .abacus-sticky-btn.abacus-plane-launching .abacus-sticky-plane-img,
+#abacus-chatbot-root .abacus-sticky-btn.abacus-btn-sending .abacus-sticky-plane-img {
+  animation: abacus-plane-supersonic-launch 0.65s cubic-bezier(0.12, 0.8, 0.32, 1) forwards !important;
+}
+
+@keyframes abacus-plane-supersonic-launch {
+  0% {
+    transform: translate(-0.5px, 0.5px) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  15% {
+    /* Anticipation recoil */
+    transform: translate(-4px, 4px) rotate(-9deg) scale(0.94);
+    opacity: 1;
+  }
+  40% {
+    /* Lift off & bank */
+    transform: translate(14px, -10px) rotate(14deg) scale(1.12);
+    opacity: 1;
+    filter: drop-shadow(0 6px 14px rgba(0, 125, 239, 0.5));
+  }
+  100% {
+    /* Fly away gracefully into distance */
+    transform: translate(65px, -45px) rotate(24deg) scale(0.38);
+    opacity: 0;
+    filter: drop-shadow(0 10px 24px rgba(0, 125, 239, 0));
+  }
+}
+
+/* Shockwave ring pulse on launch */
+#abacus-chatbot-root .abacus-sticky-btn::after {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: 8px !important;
+  border: 2px solid rgba(255, 255, 255, 0.85) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: scale(0.9) !important;
+}
+
+#abacus-chatbot-root .abacus-sticky-btn.abacus-plane-launching::after,
+#abacus-chatbot-root .abacus-sticky-btn.abacus-btn-sending::after {
+  animation: abacus-plane-button-ripple 0.55s ease-out forwards !important;
+}
+
+@keyframes abacus-plane-button-ripple {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+/* Launch vapor trail */
+#abacus-chatbot-root .abacus-sticky-btn.abacus-plane-launching .abacus-plane-trail-line,
+#abacus-chatbot-root .abacus-sticky-btn.abacus-btn-sending .abacus-plane-trail-line {
+  animation: abacus-plane-supersonic-trail 0.5s ease-out forwards !important;
+}
+
+@keyframes abacus-plane-supersonic-trail {
+  0% {
+    opacity: 0;
+    transform: rotate(-35deg) scaleX(0.2) translate(0, 0);
+  }
+  30% {
+    opacity: 1;
+    transform: rotate(-35deg) scaleX(1.8) translate(-6px, 4px);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-35deg) scaleX(2.8) translate(-22px, 16px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   1A. THINKING ANIMATION BAR (BEFORE CHAT OPENS - USER REFERENCE SPEC)
+   Rich Abacus Blue gradient card, white spinning 3-dot cluster, "Thinking...",
+   and white inner pill with user query & live audio waveform
+   -------------------------------------------------------------------------- */
+.abacus-thinking-bar {
+  width: 100%;
+  max-width: 640px;
+  background: linear-gradient(135deg, #007def 0%, #0056b3 48%, #003682 100%);
+  border-radius: 16px;
+  padding: 8px 8px 7px 8px;
+  box-shadow: 
+    0 14px 42px -4px rgba(0, 125, 239, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.15) inset,
+    0 4px 16px rgba(15, 23, 42, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  animation: abacus-thinking-pop 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.abacus-thinking-bar.abacus-thinking-closing {
+  opacity: 0;
+  transform: scale(0.96) translateY(-4px);
+  pointer-events: none;
+}
+
+/* Subtle holographic blue shimmer sweep across the Thinking card */
+.abacus-thinking-bar::after {
+  content: '';
+  position: absolute;
+  top: -60%;
+  left: -60%;
+  width: 220%;
+  height: 220%;
+  background: linear-gradient(
+    65deg,
+    transparent 32%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 68%
+  );
+  animation: abacus-thinking-shimmer 2.2s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes abacus-thinking-shimmer {
+  0% { transform: translateX(-55%) translateY(-25%); }
+  100% { transform: translateX(55%) translateY(25%); }
+}
+
+@keyframes abacus-thinking-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Top Strip: White Loading Icon + "Thinking..." */
+.abacus-thinking-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 8px 0 8px;
+  color: #ffffff;
+  z-index: 2;
+}
+
+/* White Tri-Dot Constellation Loading Spinner */
+.abacus-thinking-spinner {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: abacus-tri-dot-spin 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.7));
+}
+
+.abacus-thinking-spinner svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+}
+
+@keyframes abacus-tri-dot-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.abacus-thinking-label {
+  font-family: var(--abc-font-display);
+  font-size: 13px;
+  font-weight: 500;
+  color: #ffffff;
+  letter-spacing: -0.1px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Inner White Inset Pill */
+.abacus-thinking-pill {
+  width: 100%;
+  height: 44px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-sizing: border-box;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  z-index: 2;
+}
+
+.abacus-thinking-query {
+  font-family: var(--abc-font-display);
+  font-size: 15px;
+  font-weight: 400;
+  color: #18191c;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+/* Right Audio Waveform Animation matching screenshot */
+.abacus-thinking-soundwave {
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.abacus-thinking-soundwave span {
+  display: block;
+  width: 2px;
+  border-radius: 2px;
+  background: #94a3b8;
+  height: 4px;
+  animation: abacus-wave-bounce 0.8s ease-in-out infinite alternate;
+}
+
+.abacus-thinking-soundwave span:nth-child(1) {
+  height: 5px;
+  animation-delay: 0s;
+}
+.abacus-thinking-soundwave span:nth-child(2) {
+  height: 12px;
+  animation-delay: 0.15s;
+}
+.abacus-thinking-soundwave span:nth-child(3) {
+  height: 14px;
+  animation-delay: 0.3s;
+}
+.abacus-thinking-soundwave span:nth-child(4) {
+  height: 7px;
+  animation-delay: 0.45s;
+}
+
+@keyframes abacus-wave-bounce {
+  0% { transform: scaleY(0.4); opacity: 0.6; }
+  100% { transform: scaleY(1.15); opacity: 1; }
+}
+
+/* --------------------------------------------------------------------------
+   1B. FLOATING LAUNCHER BUTTON & TOOLTIP (OPTIONAL SECONDARY MODE)
+   -------------------------------------------------------------------------- */
+.abacus-launcher-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: auto;
+}
+
+/* Proactive Welcome Bubble / Tooltip */
+.abacus-welcome-bubble {
+  position: absolute;
+  right: 76px;
+  bottom: 4px;
+  background: #ffffff;
+  border: 1px solid var(--abc-border);
+  padding: 14px 18px;
+  border-radius: 20px 20px 4px 20px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+  width: 260px;
+  color: var(--abc-text-primary);
+  font-size: 13.5px;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+  pointer-events: none;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.abacus-welcome-bubble.abacus-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.abacus-welcome-bubble:hover {
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.12), 0 0 0 1px var(--abc-primary);
+}
+
+.abacus-welcome-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.abacus-welcome-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--abc-primary);
+  font-family: var(--abc-font-display);
+}
+
+.abacus-welcome-tag-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--abc-online-emerald);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--abc-online-emerald);
+}
+
+.abacus-welcome-close {
+  background: none;
+  border: none;
+  color: var(--abc-text-muted);
+  cursor: pointer;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.abacus-welcome-close:hover {
+  color: var(--abc-text-primary);
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.abacus-welcome-text {
+  font-size: 13px;
+  color: var(--abc-text-secondary);
+  line-height: 1.45;
+  font-weight: 400;
+}
+
+.abacus-welcome-cta {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--abc-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+/* Floating Launcher Trigger Button (Clean White Floating Shell) */
+.abacus-launcher-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: var(--abc-text-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--abc-shadow-launcher);
+  position: relative;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+  outline: none;
+  user-select: none;
+  overflow: visible;
+}
+
+.abacus-launcher-btn:hover {
+  transform: scale(1.08) translateY(-2px);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.16), 0 0 20px rgba(0, 125, 239, 0.25);
+}
+
+.abacus-launcher-btn:active {
+  transform: scale(0.95);
+}
+
+.abacus-launcher-orbital {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  border-top-color: #38bdf8;
+  border-right-color: rgba(0, 125, 239, 0.7);
+  pointer-events: none;
+  animation: abacus-orbital-spin 2.6s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes abacus-orbital-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.abacus-avatar-persona-wrap {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 0 !important;
+  overflow: visible;
+  background: transparent !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none !important;
+  box-shadow: none !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.abacus-avatar-persona-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transform: none !important;
+  display: block;
+  pointer-events: none;
+  background: transparent !important;
+  border-radius: 0 !important;
+  filter: none !important;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.abacus-launcher-btn:hover .abacus-avatar-persona-img {
+  transform: scale(1.12) translateY(-1px) !important;
+  filter: none !important;
+}
+
+.abacus-launcher-cyber-ring {
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  border-top-color: #00e5ff;
+  border-bottom-color: #007def;
+  animation: abacus-orbital-spin 4s linear infinite;
+  pointer-events: none;
+}
+
+.abacus-launcher-pulse-dot {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 10px;
+  height: 10px;
+  background: #10b981;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 6px #10b981;
+}
+
+.abacus-icon-close {
+  position: absolute;
+  color: var(--abc-text-primary);
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+}
+
+#abacus-chatbot-root.abacus-open .abacus-launcher-btn .abacus-avatar-persona-wrap {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+#abacus-chatbot-root.abacus-open .abacus-launcher-btn .abacus-icon-close {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.abacus-unread-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: var(--abc-accent-red);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   2. COMPACT CHAT WINDOW (EXACT MATCH TO USER REFERENCE SCREENSHOT)
+   Soft light ice-blue card, rounded corners (26px), compact layout
+   Desktop: Smooth glide/shift to the right after thinking
+   Mobile: Stays bottom-centered without horizontal shifting
+   -------------------------------------------------------------------------- */
+.abacus-chat-window {
+  width: 380px;
+  height: 650px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 48px);
+  background: #f1f6fd !important;
+  color: #18191c !important;
+  border: 1px solid rgba(0, 125, 239, 0.1) !important;
+  border-radius: 10px !important;
+  box-shadow: 
+    0 24px 60px -8px rgba(15, 23, 42, 0.14),
+    0 8px 24px -4px rgba(0, 125, 239, 0.08) !important;
+  margin-bottom: 0 !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  position: relative;
+  will-change: transform, clip-path, opacity, filter;
+  clip-path: inset(92% 3% 0% 3% round 10px);
+  -webkit-clip-path: inset(92% 3% 0% 3% round 10px);
+  transition: opacity 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+    clip-path 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+    -webkit-clip-path 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0.32s;
+}
+
+/* Ensure closed chat window produces ZERO layout or GPU compositing artifact */
+#abacus-chatbot-root:not(.abacus-open) .abacus-chat-window {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+#abacus-chatbot-root.abacus-open .abacus-chat-window {
+  display: flex !important;
+}
+
+/* DESKTOP VIEWPORT: Smooth Shift to Right after Thinking */
+@media (min-width: 769px) {
+  #abacus-chatbot-root {
+    align-items: flex-end !important;
+    padding: 0 24px !important;
+  }
+
+  /* Center sticky bar horizontally when idle / thinking */
+  #abacus-chatbot-root .abacus-sticky-bar-wrapper {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 640px;
+    z-index: 100;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  /* Fade out sticky bar while chat window is active on desktop */
+  #abacus-chatbot-root.abacus-open .abacus-sticky-bar-wrapper {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%) translateY(14px) scale(0.96);
+  }
+
+  /* Chat window is anchored on the right */
+  #abacus-chatbot-root .abacus-chat-window {
+    align-self: flex-end !important;
+    margin-right: 0 !important;
+    transform-origin: bottom right;
+  }
+
+  /* Silky smooth shift to right + vertical spring expansion */
+  #abacus-chatbot-root.abacus-open .abacus-chat-window {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    clip-path: inset(0% 0% 0% 0% round 10px);
+    -webkit-clip-path: inset(0% 0% 0% 0% round 10px);
+    transform: translate(0, 0) scale(1);
+    animation: abacus-shift-to-right-open 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+/* DESKTOP KEYFRAME: Shifts from viewport center (Thinking Bar) to bottom-right corner */
+@keyframes abacus-shift-to-right-open {
+  0% {
+    opacity: 0;
+    -webkit-clip-path: inset(92% 3% 0% 3% round 10px);
+    clip-path: inset(92% 3% 0% 3% round 10px);
+    transform: translate(calc(-50vw + 214px), 16px) scale(0.92);
+    filter: blur(3px);
+  }
+  30% {
+    opacity: 1;
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    -webkit-clip-path: inset(0% 0% 0% 0% round 10px);
+    clip-path: inset(0% 0% 0% 0% round 10px);
+    transform: translate(0, 0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+/* MOBILE VIEWPORT: NO SHIFTING (Maintains bottom-center position) */
+@media (max-width: 768px) {
+  #abacus-chatbot-root {
+    align-items: center !important;
+    padding: 0 12px !important;
+  }
+
+  #abacus-chatbot-root .abacus-sticky-bar-wrapper {
+    position: relative;
+    left: auto;
+    transform: none;
+    width: 100%;
+  }
+
+  #abacus-chatbot-root .abacus-chat-window {
+    width: 100% !important;
+    max-width: calc(100vw - 20px) !important;
+    align-self: center !important;
+    margin: 0 auto !important;
+    transform-origin: bottom center;
+  }
+
+  #abacus-chatbot-root.abacus-open {
+    padding: 0 12px 12px 12px !important;
+  }
+
+  #abacus-chatbot-root.abacus-open .abacus-sticky-bar-wrapper {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    pointer-events: none !important;
+    overflow: hidden !important;
+  }
+
+  #abacus-chatbot-root.abacus-open .abacus-chat-window {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    clip-path: inset(0% 0% 0% 0% round 10px);
+    -webkit-clip-path: inset(0% 0% 0% 0% round 10px);
+    transform: translateY(0) scale(1);
+    height: calc(100vh - 84px) !important;
+    height: calc(100dvh - 84px) !important;
+    max-height: calc(100vh - 84px) !important;
+    max-height: calc(100dvh - 84px) !important;
+    margin-bottom: 0 !important;
+    animation: abacus-mobile-expand-center 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+/* Mobile keyframe: purely vertical blossom, no horizontal shift */
+@keyframes abacus-mobile-expand-center {
+  0% {
+    opacity: 0;
+    -webkit-clip-path: inset(92% 3% 0% 3% round 10px);
+    clip-path: inset(92% 3% 0% 3% round 10px);
+    transform: translateY(16px) scale(0.96);
+    filter: blur(3px);
+  }
+  25% {
+    opacity: 1;
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    -webkit-clip-path: inset(0% 0% 0% 0% round 10px);
+    clip-path: inset(0% 0% 0% 0% round 10px);
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+/* Synchronized Inner Content Rise */
+#abacus-chatbot-root.abacus-open .abacus-chat-header,
+#abacus-chatbot-root.abacus-open .abacus-chat-body,
+#abacus-chatbot-root.abacus-open .abacus-floating-dock-wrap {
+  animation: abacus-spotlight-content-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
+@keyframes abacus-spotlight-content-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  35% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. EDITORIAL HEADER - FROSTED GLASS BOTTLE AESTHETIC
+   Luminous crystal-clear glass bottle surface, specular rim, refractive sheen
+   -------------------------------------------------------------------------- */
+#abacus-chatbot-root .abacus-chat-header {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  z-index: 20 !important;
+  padding: 16px 20px 6px 20px !important;
+  min-height: auto !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+#abacus-chatbot-root .abacus-chat-header::before {
+  display: none !important;
+}
+
+.abacus-header-left {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.abacus-header-brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 1;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.abacus-header-brand-img {
+  width: 22px;
+  height: 18px;
+  object-fit: contain;
+  display: block;
+  background: transparent !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 125, 239, 0.15));
+}
+
+.abacus-header-date-badge {
+  display: inline-flex;
+  align-items: center;
+  user-select: none;
+  font-family: var(--abc-font-body);
+}
+
+.abacus-header-date-val {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--abc-text-primary);
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+
+.abacus-dot-orange,
+.abacus-header-small-title {
+  display: none !important;
+}
+
+.abacus-header-top-actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+/* Clean Minimal Button with Refined Glass Touch */
+#abacus-chatbot-root .abacus-clean-btn {
+  background: transparent;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--abc-text-secondary);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+#abacus-chatbot-root .abacus-clean-btn:hover {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--abc-text-primary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  transform: translateY(-1px);
+}
+
+#abacus-chatbot-root .abacus-clean-btn:active {
+  transform: scale(0.94);
+}
+
+#abacus-chatbot-root .abacus-clean-btn.abacus-active-mode {
+  color: var(--abc-primary);
+  background: rgba(0, 125, 239, 0.12);
+  box-shadow: inset 0 1px 1px rgba(0, 125, 239, 0.15), 0 2px 6px rgba(0, 125, 239, 0.1);
+}
+
+.abacus-back-btn {
+  display: none;
+}
+
+.abacus-back-btn.abacus-visible {
+  display: flex !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. TIMELINE SPHERE & CONVERSATION BODY
+   -------------------------------------------------------------------------- */
+.abacus-views-container {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.abacus-panel-view {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(14px);
+  transition: opacity 0.24s ease, transform 0.24s ease, visibility 0.24s;
+  pointer-events: none;
+  overflow: hidden !important;
+}
+
+.abacus-panel-view.abacus-active-view {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+  pointer-events: auto;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. INTERACTIVE LIVE PERSONA STAGE (IN-CHAT HEADLINE STAGE)
+   -------------------------------------------------------------------------- */
+.abacus-persona-stage {
+  position: relative;
+  z-index: 15;
+  margin-top: 52px;
+  background: linear-gradient(135deg, #070b14 0%, #0c1426 50%, #060912 100%);
+  border-bottom: 1px solid rgba(0, 229, 255, 0.22);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25), inset 0 -1px 0 rgba(0, 229, 255, 0.2);
+  overflow: visible;
+  transition: min-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), padding 0.35s ease;
+  min-height: 122px;
+  flex-shrink: 0;
+}
+
+/* Compact mode for Stage */
+.abacus-persona-stage.compact {
+  min-height: 46px;
+  padding: 6px 14px;
+}
+
+.abacus-persona-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.abacus-persona-glow {
+  position: absolute;
+  top: -20px;
+  left: 20px;
+  width: 170px;
+  height: 170px;
+  background: radial-gradient(circle, rgba(0, 125, 239, 0.4) 0%, rgba(0, 229, 255, 0.12) 45%, transparent 70%);
+  filter: blur(20px);
+  pointer-events: none;
+  transition: all 0.5s ease;
+}
+
+.state-observing .abacus-persona-glow {
+  background: radial-gradient(circle, rgba(0, 229, 255, 0.55) 0%, rgba(14, 165, 233, 0.25) 50%, transparent 75%);
+}
+
+.state-thinking .abacus-persona-glow {
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.5) 0%, rgba(0, 125, 239, 0.3) 50%, transparent 75%);
+}
+
+.state-aha .abacus-persona-glow {
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.65) 0%, rgba(0, 229, 255, 0.45) 45%, transparent 75%);
+  filter: blur(26px);
+  transform: scale(1.3);
+}
+
+.state-explaining .abacus-persona-glow {
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.45) 0%, rgba(0, 125, 239, 0.3) 50%, transparent 75%);
+}
+
+.abacus-persona-cyber-grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.05) 1px, transparent 1px);
+  background-size: 16px 16px;
+  opacity: 0.6;
+}
+
+/* Character Avatar Wrap */
+.abacus-persona-avatar-wrap {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: #000000;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45), 0 0 0 1.5px rgba(0, 229, 255, 0.35);
+  overflow: visible;
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), height 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-radius 0.3s ease;
+}
+
+.abacus-persona-stage.compact .abacus-persona-avatar-wrap {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(0, 229, 255, 0.45);
+}
+
+/* Three.js 3D WebGL Canvas */
+.abacus-persona-three-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  border-radius: 14px;
+  background: #070b14;
+  z-index: 2;
+  cursor: grab;
+}
+
+.abacus-persona-three-canvas:active {
+  cursor: grabbing;
+}
+
+.abacus-persona-stage.compact .abacus-persona-three-canvas {
+  border-radius: 50%;
+}
+
+.abacus-sound-toggle-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #38bdf8;
+  font-size: 11px;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  padding: 0;
+}
+
+.abacus-sound-toggle-btn:hover {
+  background: rgba(0, 229, 255, 0.2);
+  color: #ffffff;
+  border-color: rgba(0, 229, 255, 0.5);
+}
+
+.abacus-sound-toggle-btn.sound-active {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: #10b981;
+  color: #10b981;
+}
+
+.abacus-persona-layers {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.abacus-persona-stage.compact .abacus-persona-layers {
+  border-radius: 50%;
+}
+
+.abacus-persona-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.3s ease;
+  pointer-events: none;
+  display: block;
+}
+
+.abacus-persona-img.active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+/* Specific state animations */
+/* 1. Idle breathing */
+.state-idle .abacus-persona-img.active {
+  animation: persona-breathe 3.6s ease-in-out infinite;
+}
+
+@keyframes persona-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2px) scale(1.012); }
+}
+
+/* 2. Observing - Lean forward, attentive scan */
+.state-observing .abacus-persona-img.active {
+  animation: persona-observe-pulse 2s ease-in-out infinite;
+}
+
+@keyframes persona-observe-pulse {
+  0%, 100% { transform: translateY(1.5px) scale(1.02); filter: brightness(1.03); }
+  50% { transform: translateY(0.5px) scale(1.03); filter: brightness(1.08); }
+}
+
+/* Scanline across portrait during observe */
+.abacus-persona-avatar-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00e5ff, transparent);
+  opacity: 0;
+  pointer-events: none;
+  border-radius: 14px;
+}
+
+.state-observing .abacus-persona-avatar-wrap::after {
+  opacity: 1;
+  animation: persona-scan-sweep 1.8s ease-in-out infinite;
+}
+
+@keyframes persona-scan-sweep {
+  0% { top: 0; opacity: 0; }
+  30% { opacity: 0.9; }
+  80% { opacity: 0.9; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* 3. Thinking - Contemplative nod + neural pulse */
+.state-thinking .abacus-persona-img.active {
+  animation: persona-thinking-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes persona-thinking-pulse {
+  0%, 100% { transform: translateY(-1px) rotate(0.4deg); filter: brightness(1); }
+  50% { transform: translateY(-2.5px) rotate(-0.4deg); filter: brightness(1.08); }
+}
+
+/* --------------------------------------------------------------------------
+   CONCENTRIC HOLOGRAPHIC SONAR WAVES (From Reference Video)
+   -------------------------------------------------------------------------- */
+.abacus-persona-sonar-wrap {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 50px;
+  pointer-events: none;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.abacus-sonar-ring {
+  position: absolute;
+  width: 90px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 229, 255, 0.7);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.5), inset 0 0 8px rgba(0, 125, 239, 0.35);
+  transform: scale(0.35);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.state-observing .abacus-sonar-ring,
+.state-explaining .abacus-sonar-ring {
+  animation: sonar-ripple-pulse 2.4s cubic-bezier(0.16, 0.8, 0.25, 1) infinite;
+}
+
+.state-thinking .abacus-sonar-ring {
+  border-color: rgba(168, 85, 247, 0.7);
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.45);
+  animation: sonar-ripple-pulse 2s cubic-bezier(0.16, 0.8, 0.25, 1) infinite;
+}
+
+.state-aha .abacus-sonar-ring {
+  border-color: rgba(251, 191, 36, 0.9);
+  box-shadow: 0 0 16px rgba(251, 191, 36, 0.8);
+  animation: sonar-ripple-pulse 1.3s cubic-bezier(0.16, 0.8, 0.25, 1) infinite;
+}
+
+.abacus-sonar-1 { animation-delay: 0s !important; }
+.abacus-sonar-2 { animation-delay: 0.8s !important; }
+.abacus-sonar-3 { animation-delay: 1.6s !important; }
+
+@keyframes sonar-ripple-pulse {
+  0% { transform: scale(0.35); opacity: 0.95; }
+  60% { opacity: 0.65; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   3D SEGMENTED ORBITAL CYBER RINGS (From Reference Video)
+   -------------------------------------------------------------------------- */
+.abacus-persona-orbital-3d {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  pointer-events: none;
+  perspective: 500px;
+}
+
+.abacus-orbital-ring-top {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(0, 229, 255, 0.55);
+  transform: rotateX(68deg) rotateY(10deg);
+  animation: orbital-spin-3d 8s linear infinite;
+}
+
+.abacus-orbital-ring-bottom {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.2px solid transparent;
+  border-top: 1.5px solid rgba(0, 180, 255, 0.85);
+  border-bottom: 1.5px solid rgba(0, 229, 255, 0.85);
+  transform: rotateX(68deg) rotateY(-10deg);
+  animation: orbital-spin-3d 10s linear infinite reverse;
+}
+
+@keyframes orbital-spin-3d {
+  0% { transform: rotateX(68deg) rotateZ(0deg); }
+  100% { transform: rotateX(68deg) rotateZ(360deg); }
+}
+
+.state-thinking .abacus-orbital-ring-top {
+  border-color: rgba(168, 85, 247, 0.85);
+  animation-duration: 2.8s;
+}
+
+.state-thinking .abacus-orbital-ring-bottom {
+  border-top-color: rgba(168, 85, 247, 0.9);
+  border-bottom-color: rgba(192, 132, 252, 0.9);
+  animation-duration: 3.5s;
+}
+
+.state-aha .abacus-orbital-ring-top {
+  border-color: rgba(251, 191, 36, 0.95);
+  animation-duration: 1.8s;
+}
+
+/* 4. Aha! - Joyful Eureka lift & bounce */
+.state-aha .abacus-persona-img.active {
+  animation: persona-aha-bounce 0.65s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+
+@keyframes persona-aha-bounce {
+  0% { transform: scale(0.92) translateY(5px); }
+  45% { transform: scale(1.06) translateY(-5px); filter: brightness(1.15); }
+  75% { transform: scale(0.99) translateY(0); }
+  100% { transform: scale(1.02) translateY(-2px); }
+}
+
+/* Starburst flash behind Aha */
+.abacus-persona-aha-burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 140px;
+  height: 140px;
+  transform: translate(-50%, -50%) scale(0);
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.9) 0%, rgba(0, 229, 255, 0.6) 40%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  z-index: -1;
+}
+
+.state-aha .abacus-persona-aha-burst {
+  animation: persona-aha-flash 0.85s ease-out forwards;
+}
+
+@keyframes persona-aha-flash {
+  0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.95; }
+  60% { transform: translate(-50%, -50%) scale(1.5); opacity: 0.7; }
+  100% { transform: translate(-50%, -50%) scale(1.8); opacity: 0; }
+}
+
+/* Reactive Aha! speech pop bubble */
+.abacus-persona-pop-bubble {
+  position: absolute;
+  top: -14px;
+  left: 75px;
+  background: #ffffff;
+  color: #0f172a;
+  padding: 5px 12px;
+  border-radius: 14px;
+  font-size: 11.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 229, 255, 0.5);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 30;
+  opacity: 0;
+  transform: scale(0.5) translateY(8px);
+  transition: opacity 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28), transform 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+.abacus-persona-pop-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 14px;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid #ffffff;
+}
+
+.state-aha .abacus-persona-pop-bubble {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* 5. Explaining - Speaking cadence */
+.state-explaining .abacus-persona-img.active {
+  animation: persona-speaking-cadence 2.4s ease-in-out infinite;
+}
+
+@keyframes persona-speaking-cadence {
+  0%, 100% { transform: translateY(0) scale(1); }
+  25% { transform: translateY(-1.5px) scale(1.008) rotate(0.4deg); }
+  50% { transform: translateY(-0.5px) scale(1.003); }
+  75% { transform: translateY(-1.8px) scale(1.01) rotate(-0.4deg); }
+}
+
+/* Stage Meta & HUD Details */
+.abacus-persona-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  z-index: 2;
+}
+
+.abacus-persona-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.abacus-persona-identity {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.abacus-persona-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.2px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.abacus-persona-role {
+  font-size: 11px;
+  color: #7dd3fc;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+.abacus-persona-stage.compact .abacus-persona-role {
+  display: none;
+}
+
+.abacus-stage-toggle-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #94a3b8;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  padding: 0;
+}
+
+.abacus-stage-toggle-btn:hover {
+  background: rgba(0, 229, 255, 0.2);
+  color: #ffffff;
+  border-color: rgba(0, 229, 255, 0.4);
+}
+
+.abacus-persona-stage.compact .abacus-stage-toggle-btn svg {
+  transform: rotate(180deg);
+}
+
+/* Status Pill */
+.abacus-persona-state-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(0, 229, 255, 0.25);
+  border-radius: 20px;
+  padding: 4px 10px;
+  width: fit-content;
+  max-width: 100%;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+.abacus-state-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+  transition: background 0.3s, box-shadow 0.3s;
+  flex-shrink: 0;
+}
+
+.state-observing .abacus-state-dot {
+  background: #00e5ff;
+  box-shadow: 0 0 10px #00e5ff;
+  animation: dot-pulse 1s infinite alternate;
+}
+
+.state-thinking .abacus-state-dot {
+  background: #a855f7;
+  box-shadow: 0 0 10px #a855f7;
+  animation: dot-pulse 0.6s infinite alternate;
+}
+
+.state-aha .abacus-state-dot {
+  background: #fbbf24;
+  box-shadow: 0 0 14px #fbbf24;
+  animation: dot-pulse 0.4s infinite alternate;
+}
+
+.state-explaining .abacus-state-dot {
+  background: #10b981;
+  box-shadow: 0 0 10px #10b981;
+}
+
+@keyframes dot-pulse {
+  from { transform: scale(0.9); opacity: 0.7; }
+  to { transform: scale(1.3); opacity: 1; }
+}
+
+.abacus-state-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #e2e8f0;
+  letter-spacing: -0.1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Live Equalizer Sound Waves (active during explaining) */
+.abacus-audio-waves {
+  display: none;
+  align-items: center;
+  gap: 2.5px;
+  height: 12px;
+  margin-left: 2px;
+}
+
+.state-explaining .abacus-audio-waves {
+  display: inline-flex;
+}
+
+.abacus-audio-waves span {
+  width: 2.5px;
+  background: #00e5ff;
+  border-radius: 2px;
+  height: 4px;
+}
+
+.state-explaining .abacus-audio-waves span:nth-child(1) {
+  animation: soundwave 0.8s ease-in-out infinite alternate;
+}
+.state-explaining .abacus-audio-waves span:nth-child(2) {
+  animation: soundwave 0.6s ease-in-out infinite 0.15s alternate;
+}
+.state-explaining .abacus-audio-waves span:nth-child(3) {
+  animation: soundwave 0.9s ease-in-out infinite 0.3s alternate;
+}
+.state-explaining .abacus-audio-waves span:nth-child(4) {
+  animation: soundwave 0.7s ease-in-out infinite 0.45s alternate;
+}
+
+@keyframes soundwave {
+  0% { height: 3px; }
+  100% { height: 13px; }
+}
+
+/* --------------------------------------------------------------------------
+   5. TIMELINE SPHERE & CONVERSATION BODY
+   -------------------------------------------------------------------------- */
+#abacus-chatbot-root .abacus-chat-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  min-height: 0;
+  padding: 4px 18px 110px 18px !important;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-behavior: smooth;
+  background: transparent !important;
+}
+
+/* Custom Minimal Scrollbar */
+.abacus-chat-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.abacus-chat-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.abacus-chat-body::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+
+/* Faint Dashed Vertical Timeline Spine */
+.abacus-timeline-track {
+  position: absolute;
+  left: 40px;
+  top: 14px;
+  bottom: 56px;
+  width: 1.5px;
+  border-left: 1.5px dashed var(--abc-timeline-spine);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.abacus-timeline-messages {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Timestamp Pill Badge */
+.abacus-timeline-stamp {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  background: #ffffff;
+  border: 1px solid var(--abc-border);
+  border-radius: 12px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--abc-text-muted);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  margin-bottom: 4px;
+}
+
+/* Message Rows */
+.abacus-msg-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 100%;
+  animation: abacus-msg-fade 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes abacus-msg-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Assistant Message: Clean White Card with Mini Persona Identity */
+.abacus-msg-bot {
+  align-self: flex-start;
+  width: 100%;
+}
+
+.abacus-msg-bot-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 6px;
+  padding-left: 2px;
+}
+
+.abacus-bot-avatar-mini {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 1.5px solid rgba(0, 125, 239, 0.4);
+  box-shadow: 0 1px 6px rgba(0, 125, 239, 0.25);
+  background: #000000;
+  display: block;
+}
+
+.abacus-bot-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--abc-primary);
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.abacus-bot-tag {
+  font-size: 10px;
+  color: var(--abc-text-muted);
+  font-weight: 500;
+}
+
+#abacus-chatbot-root .abacus-msg-bot .abacus-bubble {
+  background: #ffffff;
+  border: 1px solid var(--abc-border);
+  border-radius: var(--abc-radius-bubble);
+  padding: 18px 20px !important;
+  color: var(--abc-text-primary);
+  font-size: 14px;
+  line-height: 1.62;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+}
+
+.abacus-msg-bot .abacus-bubble p {
+  color: var(--abc-text-primary);
+  font-size: 14px;
+  line-height: 1.62;
+}
+
+/* User Message: Sleek Minimal Capsule */
+.abacus-msg-user {
+  align-self: flex-end;
+  max-width: 82%;
+}
+
+.abacus-msg-user .abacus-bubble {
+  background: #18191c;
+  color: #ffffff;
+  border-radius: 10px !important;
+  padding: 11px 18px;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.abacus-msg-time {
+  font-size: 10.5px;
+  color: var(--abc-text-muted);
+  align-self: flex-end;
+  margin-right: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   5. CHECKLIST CARDS & SUGGESTIONS (EXACTLY MATCHING USER REFERENCE IMAGE)
+   -------------------------------------------------------------------------- */
+#abacus-chatbot-root .abacus-checklist-card {
+  background: #fafbfc;
+  border: 1px solid var(--abc-border);
+  border-radius: 10px !important;
+  padding: 8px 12px !important;
+  margin-top: 14px !important;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+}
+
+#abacus-chatbot-root .abacus-checklist-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 10px !important;
+  border-bottom: 1px solid var(--abc-border-subtle);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 10px !important;
+}
+
+.abacus-checklist-row:last-child {
+  border-bottom: none;
+}
+
+.abacus-checklist-row:hover {
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transform: translateX(2px);
+}
+
+.abacus-check-box {
+  width: 20px;
+  height: 20px;
+  border-radius: 10px !important;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.abacus-checklist-row:hover .abacus-check-box {
+  border-color: var(--abc-primary);
+  background: rgba(0, 125, 239, 0.06);
+}
+
+.abacus-check-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.abacus-check-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--abc-text-primary);
+  line-height: 1.35;
+}
+
+.abacus-check-badges {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.abacus-pill-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px !important;
+  letter-spacing: 0.2px;
+}
+
+.abacus-pill-dark {
+  background: #18191c;
+  color: #ffffff;
+}
+
+.abacus-pill-sub {
+  font-size: 11px;
+  color: var(--abc-text-muted);
+}
+
+.abacus-check-arrow {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--abc-accent-purple);
+  transition: transform 0.2s;
+  margin-right: 2px;
+  flex-shrink: 0;
+}
+
+.abacus-checklist-row:hover .abacus-check-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* Quick Action Suggestion Chips */
+.abacus-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.abacus-chip-btn {
+  background: #ffffff;
+  border: 1px solid var(--abc-border);
+  color: var(--abc-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 10px !important;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  transition: all 0.2s ease;
+  font-family: var(--abc-font-body);
+}
+
+.abacus-chip-btn:hover {
+  background: #f1f5f9;
+  color: var(--abc-text-primary);
+  border-color: rgba(0, 0, 0, 0.12);
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   6. FLOATING PILL COMPOSER (EXACT MATCH TO USER REFERENCE IMAGE)
+   -------------------------------------------------------------------------- */
+#abacus-chatbot-root .abacus-floating-dock-wrap {
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  z-index: 25 !important;
+  pointer-events: none !important;
+  padding: 8px 14px 12px 14px !important;
+  background: linear-gradient(to top, #f1f6fd 80%, rgba(241, 246, 253, 0) 100%) !important;
+  box-sizing: border-box !important;
+}
+
+#abacus-chatbot-root .abacus-floating-composer-dock {
+  pointer-events: auto !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  width: 100% !important;
+  padding: 10px 14px !important;
+  margin: 0 !important;
+  margin-bottom: 0 !important;
+  transition: all 0.2s ease !important;
+  box-sizing: border-box !important;
+}
+
+#abacus-chatbot-root .abacus-floating-composer-dock:focus-within {
+  border-color: rgba(0, 125, 239, 0.4) !important;
+  box-shadow: 0 6px 20px rgba(0, 125, 239, 0.1) !important;
+}
+
+#abacus-chatbot-root .abacus-dock-sparkle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+#abacus-chatbot-root .abacus-dock-sparkle .abacus-sticky-icon-wrap {
+  width: 24px;
+  height: 24px;
+}
+
+#abacus-chatbot-root .abacus-dock-sparkle svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+#abacus-chatbot-root .abacus-dock-btn {
+  background: transparent;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: #71717a;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.abacus-dock-btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: #18191c;
+}
+
+.abacus-dock-mic-btn {
+  color: #71717a;
+}
+
+.abacus-dock-mic-btn.abacus-mic-listening {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+  animation: abacus-mic-pulse 1s infinite alternate ease-in-out;
+}
+
+@keyframes abacus-mic-pulse {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.18);
+  }
+}
+
+#abacus-chatbot-root .abacus-dock-input {
+  flex: 1;
+  min-width: 120px;
+  border: none;
+  background: transparent;
+  color: #4b5563;
+  font-size: 15px;
+  font-weight: 400;
+  font-family: var(--abc-font-serif) !important;
+  outline: none;
+  padding: 0 4px !important;
+  margin: 0 !important;
+  height: 32px;
+  line-height: 32px;
+  letter-spacing: -0.15px;
+  box-sizing: border-box;
+  text-align: left !important;
+}
+
+#abacus-chatbot-root .abacus-dock-input::placeholder {
+  color: #555e6d;
+  font-family: var(--abc-font-serif) !important;
+  font-size: 15px;
+  text-align: left !important;
+}
+
+#abacus-chatbot-root .abacus-dock-arrow-btn {
+  width: 32px;
+  height: 32px;
+  background: var(--abc-sticky-btn-bg);
+  border-radius: 10px !important;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  color: #ffffff;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 0 !important;
+}
+
+#abacus-chatbot-root .abacus-dock-arrow-btn:hover:not(:disabled) {
+  background: var(--abc-sticky-btn-hover);
+  transform: scale(1.05);
+}
+
+#abacus-chatbot-root .abacus-dock-arrow-btn:active:not(:disabled) {
+  background: var(--abc-sticky-btn-active);
+  transform: scale(0.95);
+}
+
+#abacus-chatbot-root .abacus-dock-arrow-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#abacus-chatbot-root .abacus-dock-send-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px !important;
+  border: none;
+  background: var(--abc-sticky-btn-bg);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.abacus-dock-send-btn:hover:not(:disabled) {
+  background: var(--abc-sticky-btn-hover);
+  transform: scale(1.05);
+}
+
+.abacus-dock-send-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* In-Flight Typing Indicator */
+.abacus-typing-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #ffffff;
+  border: 1px solid var(--abc-border);
+  padding: 8px 14px;
+  border-radius: 10px !important;
+  align-self: flex-start;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+}
+
+.abacus-typing-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #94a3b8;
+  animation: abacus-typing 1.4s infinite ease-in-out;
+}
+
+.abacus-typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.abacus-typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes abacus-typing {
+
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. RESPONSE-DRIVEN UI CARDS (CLEAN WHITE EDITIONS)
+   -------------------------------------------------------------------------- */
+/* Source Link / Citation Component */
+.abacus-source-link-wrap {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.abacus-source-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(0, 125, 239, 0.2) !important;
+  color: #007def !important;
+  padding: 7px 14px !important;
+  border-radius: 10px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02) !important;
+}
+
+.abacus-source-link:hover {
+  background: rgba(0, 125, 239, 0.06) !important;
+  border-color: #007def !important;
+  color: #0068cc !important;
+  text-decoration: none !important;
+}
+
+/* Booking CTA Component */
+.abacus-booking-card {
+  margin-top: 10px;
+  background: #ffffff;
+  border: 1px solid var(--abc-border);
+  border-radius: 10px !important;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.abacus-booking-header {
+  font-family: var(--abc-font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--abc-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.abacus-booking-desc {
+  font-size: 12.5px;
+  color: var(--abc-text-secondary);
+  line-height: 1.45;
+}
+
+.abacus-booking-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #18191c;
+  color: #ffffff;
+  padding: 9px 18px;
+  border-radius: 10px !important;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  font-family: var(--abc-font-display);
+  transition: all 0.2s ease;
+  margin-top: 4px;
+}
+
+.abacus-booking-cta-btn:hover {
+  background: var(--abc-primary);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 125, 239, 0.3);
+}
+
+/* Escalation UI */
+.abacus-escalation-card {
+  margin-top: 10px;
+  background: #ffffff;
+  border: 1px solid var(--abc-border);
+  border-radius: 10px !important;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.abacus-escalation-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--abc-primary);
+  font-family: var(--abc-font-display);
+}
+
+.abacus-escalation-beacon {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--abc-primary);
+  box-shadow: 0 0 6px var(--abc-primary);
+}
+
+.abacus-escalation-desc {
+  font-size: 12px;
+  color: var(--abc-text-secondary);
+  line-height: 1.4;
+}
+
+/* Backend Lead Capture Card */
+.abacus-lead-card {
+  margin-top: 10px;
+  background: #ffffff;
+  border: 1px solid var(--abc-border);
+  border-radius: 10px !important;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.abacus-lead-title {
+  font-family: var(--abc-font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--abc-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.abacus-lead-desc {
+  font-size: 12px;
+  color: var(--abc-text-secondary);
+}
+
+.abacus-lead-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.abacus-lead-field {
+  width: 100%;
+  background: #f8fafc;
+  border: 1px solid var(--abc-border);
+  border-radius: 10px !important;
+  padding: 8px 12px;
+  color: var(--abc-text-primary);
+  font-size: 12.5px;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.abacus-lead-field:focus {
+  background: #ffffff;
+  border-color: var(--abc-primary);
+  box-shadow: 0 0 0 2px rgba(0, 125, 239, 0.1);
+}
+
+.abacus-lead-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.abacus-lead-decline {
+  background: none;
+  border: none;
+  color: var(--abc-text-muted);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 6px 10px;
+}
+
+.abacus-lead-decline:hover {
+  color: var(--abc-text-primary);
+}
+
+.abacus-lead-submit {
+  background: #18191c;
+  color: #ffffff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 10px !important;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--abc-font-display);
+  transition: all 0.2s;
+}
+
+.abacus-lead-submit:hover {
+  background: var(--abc-primary);
+}
+
+/* --------------------------------------------------------------------------
+   8. HISTORY PANEL (CLEAN WHITE EDITIONS)
+   -------------------------------------------------------------------------- */
+#abacus-chatbot-root .abacus-history-view {
+  padding: 80px 28px 40px 28px !important;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--abc-bg-window);
+}
+
+.abacus-history-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--abc-border);
+}
+
+.abacus-history-heading {
+  font-family: var(--abc-font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--abc-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.abacus-history-badge {
+  font-size: 11px;
+  background: #e2e8f0;
+  color: var(--abc-text-secondary);
+  padding: 1px 7px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.abacus-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.abacus-session-item {
+  background: #ffffff;
+  border: 1px solid var(--abc-border);
+  border-radius: 10px !important;
+  padding: 12px 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+}
+
+.abacus-session-item:hover {
+  background: #ffffff;
+  border-color: var(--abc-primary);
+  box-shadow: 0 4px 14px rgba(0, 125, 239, 0.08);
+  transform: translateY(-1px);
+}
+
+.abacus-session-item.abacus-active-session {
+  border-color: var(--abc-primary);
+  background: rgba(0, 125, 239, 0.04);
+}
+
+.abacus-session-title {
+  font-family: var(--abc-font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--abc-text-primary);
+}
+
+.abacus-session-meta {
+  font-size: 11px;
+  color: var(--abc-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.abacus-session-active-tag {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--abc-online-emerald);
+  background: rgba(16, 185, 129, 0.1);
+  padding: 1px 5px;
+  border-radius: 10px !important;
+  text-transform: uppercase;
+}
+
+.abacus-session-arrow {
+  color: var(--abc-text-muted);
+  font-size: 14px;
+}
+
+.abacus-history-empty {
+  padding: 40px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--abc-text-muted);
+}
+
+.abacus-empty-title {
+  font-family: var(--abc-font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--abc-text-primary);
+}
+
+.abacus-empty-desc {
+  font-size: 12px;
+  line-height: 1.5;
+  max-width: 220px;
+}
+
+.abacus-empty-btn {
+  margin-top: 8px;
+  background: #18191c;
+  color: #ffffff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 10px !important;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.abacus-empty-btn:hover {
+  background: var(--abc-primary);
+}
+
+/* Skeletons */
+.abacus-skeleton-row {
+  height: 54px;
+  background: linear-gradient(90deg, #f1f3f7 0%, #e8ecf2 50%, #f1f3f7 100%);
+  background-size: 200% 100%;
+  border-radius: 10px !important;
+  animation: abacus-skeleton 1.5s infinite;
+}
+
+/* --------------------------------------------------------------------------
+   9. CLIENT PORTAL & ERROR STATES (CLEAN WHITE EDITIONS)
+   -------------------------------------------------------------------------- */
+#abacus-chatbot-root .abacus-client-view {
+  padding: 80px 28px 40px 28px !important;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--abc-bg-window);
+}
+
+.abacus-client-card {
+  background: #ffffff;
+  border: 1px solid var(--abc-border);
+  border-radius: 10px !important;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.abacus-client-badge {
+  font-family: var(--abc-font-display);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--abc-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.abacus-client-title {
+  font-family: var(--abc-font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--abc-text-primary);
+}
+
+.abacus-client-desc {
+  font-size: 12.5px;
+  color: var(--abc-text-secondary);
+  line-height: 1.5;
+}
+
+.abacus-client-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.abacus-auth-input {
+  background: #f8fafc;
+  border: 1px solid var(--abc-border);
+  border-radius: 10px !important;
+  padding: 10px 14px;
+  color: var(--abc-text-primary);
+  font-size: 13px;
+  outline: none;
+}
+
+.abacus-auth-input:focus {
+  background: #ffffff;
+  border-color: var(--abc-primary);
+  box-shadow: 0 0 0 2px rgba(0, 125, 239, 0.1);
+}
+
+.abacus-auth-btn {
+  background: #18191c;
+  color: #ffffff;
+  border: none;
+  padding: 10px;
+  border-radius: 10px !important;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--abc-font-display);
+  transition: all 0.2s;
+}
+
+.abacus-auth-btn:hover {
+  background: var(--abc-primary);
+}
+
+.abacus-logout-btn {
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  padding: 7px 14px;
+  border-radius: 10px !important;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.abacus-chat-error-banner {
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  border-radius: 10px !important;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: #991b1b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.abacus-chat-error-banner button {
+  background: #ffffff;
+  border: 1px solid #fca5a5;
+  color: #991b1b;
+  padding: 3px 8px;
+  border-radius: 10px !important;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   10. GIF INTRO / LOADING SCREEN (CLEAN LIGHT AESTHETIC)
+   -------------------------------------------------------------------------- */
+#abacus-chatbot-root .abacus-startup-overlay {
+  display: none !important;
+}
+
+#abacus-chatbot-root .abacus-startup-stage {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+#abacus-chatbot-root .abacus-startup-persona-chamber {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(0, 229, 255, 0.55);
+  box-shadow: 0 0 35px rgba(0, 125, 239, 0.45), inset 0 0 16px rgba(0, 229, 255, 0.3);
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#abacus-chatbot-root .abacus-startup-persona-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  transform: scale(1.35);
+  display: block;
+  animation: persona-startup-zoom 2.4s ease-out forwards;
+}
+
+@keyframes persona-startup-zoom {
+  0% { transform: scale(1.1); filter: brightness(0.6) contrast(1.2); }
+  60% { transform: scale(1.42); filter: brightness(1.15) contrast(1.05); }
+  100% { transform: scale(1.35); filter: brightness(1); }
+}
+
+#abacus-chatbot-root .abacus-startup-scanner-beam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #00e5ff, transparent);
+  box-shadow: 0 0 10px #00e5ff;
+  animation: persona-startup-scan 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes persona-startup-scan {
+  0% { top: 0%; opacity: 0.2; }
+  100% { top: 100%; opacity: 1; }
+}
+
+#abacus-chatbot-root .abacus-startup-cyber-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(0, 229, 255, 0.45);
+  animation: abacus-orbital-spin 6s linear infinite;
+  pointer-events: none;
+}
+
+#abacus-chatbot-root .abacus-startup-gif {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  display: block;
+  border-radius: 10px !important;
+}
+
+#abacus-chatbot-root .abacus-startup-hud {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+#abacus-chatbot-root .abacus-hud-tag,
+#abacus-chatbot-root .abacus-hud-skip {
+  display: none !important;
+}
+
+#abacus-chatbot-root .abacus-hud-status-text {
+  font-family: 'Outfit', sans-serif !important;
+  font-size: 13px;
+  color: var(--abc-text-primary);
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+/* --------------------------------------------------------------------------
+   10B. COMPACT CHAT WINDOW COMPONENTS (EXACT MATCH TO REFERENCE SCREENSHOT)
+   -------------------------------------------------------------------------- */
+/* Hide 3D persona video stage by default for clean compact editorial view */
+#abacusPersonaStage {
+  display: none !important;
+}
+
+/* Header Elements - Holographic Agent Avatar (Concept 5) */
+.abacus-header-squircle-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px !important;
+  background: transparent !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  position: relative !important;
+  overflow: visible !important;
+  box-shadow: none !important;
+  border: none !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.abacus-header-squircle-badge:hover {
+  transform: scale(1.12) translateY(-1px) !important;
+  box-shadow: none !important;
+}
+
+.abacus-header-squircle-badge:active {
+  transform: scale(0.96) !important;
+}
+
+.abacus-header-squircle-badge img,
+.abacus-holo-char-badge img,
+.abacus-char-avatar-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  background: transparent !important;
+  transform: none !important;
+  border-radius: 0 !important;
+  display: block !important;
+}
+
+/* Holographic Agent SVG & States */
+.abacus-holo-agent-svg {
+  display: block;
+  overflow: visible;
+  transition: transform 0.3s ease;
+}
+
+/* State 1: Idle (Floating Hover & Subtle Pedestal Pulse) */
+.abacus-holo-agent-svg.state-idle .abacus-holo-mascot-body {
+  animation: abacusHoloIdleFloat 2.6s ease-in-out infinite;
+}
+
+@keyframes abacusHoloIdleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2px); }
+}
+
+.abacus-holo-agent-svg.state-idle .abacus-holo-pedestal {
+  animation: abacusHoloPedestalPulse 2.6s ease-in-out infinite;
+}
+
+@keyframes abacusHoloPedestalPulse {
+  0%, 100% { opacity: 0.6; rx: 12; }
+  50% { opacity: 0.95; rx: 14; }
+}
+
+/* State 2: Thinking (Spinning Cyan Orbital Rings & Data Inflow) */
+.abacus-holo-agent-svg.state-thinking .abacus-holo-orbit-ring {
+  animation: abacusHoloOrbitSpin 2.4s linear infinite;
+  transform-origin: 20px 20px;
+}
+
+@keyframes abacusHoloOrbitSpin {
+  0% { transform: rotate(-28deg); }
+  100% { transform: rotate(332deg); }
+}
+
+.abacus-holo-agent-svg.state-thinking .abacus-holo-data-particle {
+  animation: abacusHoloParticleInflow 1.4s ease-in-out infinite alternate;
+}
+
+.abacus-holo-agent-svg.state-thinking .abacus-holo-data-particle.p1 { animation-delay: 0s; }
+.abacus-holo-agent-svg.state-thinking .abacus-holo-data-particle.p2 { animation-delay: 0.4s; }
+.abacus-holo-agent-svg.state-thinking .abacus-holo-data-particle.p3 { animation-delay: 0.8s; }
+
+@keyframes abacusHoloParticleInflow {
+  0% { transform: translate(0, 0) scale(0.7); opacity: 0.3; }
+  100% { transform: translate(1px, -1px) scale(1.2); opacity: 1; }
+}
+
+/* State 3: Explaining (Floating Mini HUD Cards) */
+.abacus-holo-agent-svg.state-explaining .abacus-holo-hud-card {
+  animation: abacusHoloHudFloat 1.8s ease-in-out infinite alternate;
+}
+
+.abacus-holo-agent-svg.state-explaining .hud-doc { animation-delay: 0s; }
+.abacus-holo-agent-svg.state-explaining .hud-chart { animation-delay: 0.45s; }
+.abacus-holo-agent-svg.state-explaining .hud-check { animation-delay: 0.9s; }
+
+@keyframes abacusHoloHudFloat {
+  0% { transform: translateY(0); opacity: 0.85; }
+  100% { transform: translateY(-2.2px); opacity: 1; }
+}
+
+/* State 4: Aha / Success (Sparkle Celebration Rays) */
+.abacus-holo-agent-svg.state-aha .abacus-holo-sparkle {
+  animation: abacusHoloSparkleBurst 0.8s cubic-bezier(0.16, 1, 0.3, 1) infinite alternate;
+  transform-origin: 20px 4px;
+}
+
+@keyframes abacusHoloSparkleBurst {
+  0% { opacity: 0.3; transform: scale(0.7); }
+  100% { opacity: 1; transform: scale(1.25); }
+}
+
+.abacus-header-logo-icon {
+  width: 22px;
+  height: 18px;
+  object-fit: contain;
+  display: block;
+}
+
+.abacus-header-titles {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.abacus-header-main-title {
+  font-family: var(--abc-font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: #18191c;
+  letter-spacing: -0.2px;
+}
+
+.abacus-header-sub-caption {
+  font-size: 11px;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.abacus-sub-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #007def;
+  display: inline-block;
+}
+
+.abacus-header-minimize-btn {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 10px !important;
+  background: rgba(0, 0, 0, 0.05) !important;
+  color: #64748b !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.abacus-header-minimize-btn:hover {
+  background: rgba(0, 0, 0, 0.1) !important;
+  color: #18191c !important;
+}
+
+/* Editorial Hero Banner */
+.abacus-chat-hero-banner {
+  padding: 16px 4px 10px 4px;
+  display: flex;
+  flex-direction: column;
+}
+
+.abacus-chat-hero-title {
+  font-family: var(--abc-font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: #18191c;
+  letter-spacing: -0.4px;
+  line-height: 1.25;
+  margin: 0 0 4px 0;
+}
+
+.abacus-chat-hero-sub {
+  font-size: 12.5px;
+  color: #64748b;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.abacus-chat-hero-date {
+  font-size: 11px;
+  color: #94a3b8;
+  font-weight: 500;
+  text-align: center;
+  margin: 14px 0 8px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* User Message: Pastel Blue Bubble */
+.abacus-msg-user {
+  align-self: flex-end;
+  max-width: 88%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.abacus-bubble-user {
+  background: #e8f1fd !important;
+  color: #18191c !important;
+  border-radius: 10px !important;
+  padding: 12px 16px !important;
+  font-size: 13.5px !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+  box-shadow: 0 2px 8px rgba(0, 125, 239, 0.06) !important;
+  border: 1px solid rgba(0, 125, 239, 0.08) !important;
+}
+
+.abacus-bubble-user p {
+  color: #18191c !important;
+  margin: 0 !important;
+  font-size: 13.5px !important;
+}
+
+.abacus-user-author-tag {
+  display: none !important;
+}
+
+.abacus-author-icon {
+  display: none !important;
+}
+
+/* Assistant Message Card */
+.abacus-msg-bot {
+  align-self: flex-start;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.abacus-bot-header-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-left: 2px;
+}
+
+.abacus-bot-sparkle-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.abacus-bot-logo-avatar {
+  width: 12px;
+  height: 10px;
+  object-fit: contain;
+  display: block;
+}
+
+.abacus-bot-author-name {
+  font-family: var(--abc-font-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.abacus-bot-author-time {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.abacus-bubble-bot-card {
+  background: #ffffff !important;
+  border-radius: 10px !important;
+  padding: 16px 18px !important;
+  border: 1px solid rgba(0, 0, 0, 0.04) !important;
+  box-shadow: 0 3px 14px rgba(15, 23, 42, 0.03) !important;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.abacus-bot-lead-text {
+  font-size: 13px !important;
+  color: #334155 !important;
+  line-height: 1.5 !important;
+  margin: 0 !important;
+}
+
+/* Structured Timeline Plan Cards */
+.abacus-plan-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 4px 0;
+}
+
+.abacus-plan-card-item {
+  background: #f8faff;
+  border: 1px solid #edf2f7;
+  border-radius: 10px !important;
+  padding: 11px 14px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: transform 0.2s ease, border-color 0.2s;
+}
+
+.abacus-plan-card-item:hover {
+  transform: translateY(-1px);
+  border-color: rgba(0, 125, 239, 0.25);
+}
+
+.abacus-plan-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.abacus-plan-time {
+  font-size: 11px;
+  font-weight: 700;
+  color: #007def;
+  letter-spacing: 0.1px;
+}
+
+.abacus-plan-icon {
+  display: flex;
+  align-items: center;
+  color: #007def;
+}
+
+.abacus-plan-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.abacus-plan-desc {
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+.abacus-bot-followup-text {
+  font-size: 13px !important;
+  color: #334155 !important;
+  line-height: 1.5 !important;
+  margin: 0 !important;
+}
+
+/* Action Toolbar (Copy, Thumbs, Refresh) */
+.abacus-msg-action-toolbar {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 4px 2px !important;
+  border-top: none !important;
+  margin-top: 4px !important;
+  margin-bottom: 2px !important;
+}
+
+.abacus-msg-action-btn {
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: #94a3b8 !important;
+  padding: 4px 6px !important;
+  border-radius: 10px !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  font-size: 11px !important;
+  transition: all 0.2s !important;
+}
+
+.abacus-msg-action-btn:hover {
+  color: #007def !important;
+  background: rgba(0, 125, 239, 0.08) !important;
+}
+
+/* Suggestion Action Pills */
+.abacus-suggestions-pills-wrap {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  margin-top: 8px !important;
+}
+
+.abacus-suggestion-pill-item {
+  width: 100% !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  padding: 12px 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  cursor: pointer !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02) !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.abacus-suggestion-pill-item:hover {
+  border-color: #007def !important;
+  background: #f8fbff !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(0, 125, 239, 0.08) !important;
+}
+
+.abacus-pill-left-icon {
+  display: flex !important;
+  align-items: center !important;
+  color: #007def !important;
+}
+
+.abacus-pill-text {
+  font-family: var(--abc-font-display) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: #1e293b !important;
+  text-align: left !important;
+  flex: 1 !important;
+}
+
+.abacus-pill-arrow {
+  color: #94a3b8 !important;
+  font-size: 14px !important;
+  transition: transform 0.2s !important;
+}
+
+.abacus-suggestion-pill-item:hover .abacus-pill-arrow {
+  color: #007def !important;
+  transform: translate(1px, -1px) !important;
+}
+
+/* Floating Composer Dock Matching Reference */
+.abacus-floating-dock-wrap {
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  padding: 8px 14px 12px 14px !important;
+  background: linear-gradient(to top, #f1f6fd 80%, rgba(241, 246, 253, 0) 100%) !important;
+  z-index: 25 !important;
+  pointer-events: none !important;
+  box-sizing: border-box !important;
+}
+
+.abacus-floating-composer-dock {
+  pointer-events: auto !important;
+  background: #ffffff !important;
+  border-radius: 10px !important;
+  border: 1px solid #e2e8f0 !important;
+  padding: 10px 14px !important;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  box-sizing: border-box !important;
+}
+
+.abacus-dock-textarea {
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  font-family: var(--abc-font-display) !important;
+  font-size: 13px !important;
+  color: #1e293b !important;
+  resize: none !important;
+  padding: 2px 4px !important;
+  line-height: 1.4 !important;
+  box-sizing: border-box !important;
+}
+
+.abacus-dock-textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+.abacus-composer-toolbar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+}
+
+.abacus-composer-attach-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: #8c94a2;
+  cursor: pointer;
+  padding: 3px 6px;
+  border-radius: 10px !important;
+  transition: color 0.2s;
+}
+
+.abacus-composer-attach-btn:hover {
+  color: #007def;
+}
+
+.abacus-composer-send-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.abacus-composer-counter-badge {
+  font-size: 11px;
+  font-weight: 500;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px !important;
+  padding: 2px 7px;
+  background: #fafbfc;
+}
+
+.abacus-composer-send-circle-btn {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 10px !important;
+  background: #007def !important;
+  color: #ffffff !important;
+  border: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  box-shadow: 0 2px 8px rgba(0, 125, 239, 0.35) !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.abacus-composer-send-circle-btn:hover {
+  background: #006dd4 !important;
+  transform: scale(1.06) !important;
+}
+
+.abacus-composer-send-circle-btn:active {
+  transform: scale(0.94) !important;
+}
+
+/* --------------------------------------------------------------------------
+   10C. UNIVERSAL 10PX CORNER RADIUS ACROSS CHAT WINDOW
+   -------------------------------------------------------------------------- */
+.abacus-chat-window,
+.abacus-chat-window .abacus-bubble-user,
+.abacus-chat-window .abacus-bubble-bot-card,
+.abacus-chat-window .abacus-plan-card-item,
+.abacus-chat-window .abacus-suggestion-pill-item,
+.abacus-chat-window .abacus-floating-composer-dock,
+.abacus-chat-window .abacus-header-squircle-badge,
+.abacus-chat-window .abacus-header-minimize-btn,
+.abacus-chat-window .abacus-composer-counter-badge,
+.abacus-chat-window .abacus-composer-attach-btn,
+.abacus-chat-window .abacus-composer-send-circle-btn,
+.abacus-chat-window .abacus-msg-action-btn,
+.abacus-chat-window .abacus-booking-card,
+.abacus-chat-window .abacus-booking-cta-btn,
+.abacus-chat-window .abacus-escalation-card,
+.abacus-chat-window .abacus-lead-card,
+.abacus-chat-window .abacus-lead-field,
+.abacus-chat-window .abacus-lead-submit,
+.abacus-chat-window .abacus-source-link,
+.abacus-chat-window .abacus-session-item,
+.abacus-chat-window .abacus-session-active-tag,
+.abacus-chat-window .abacus-empty-btn,
+.abacus-chat-window .abacus-skeleton-row,
+.abacus-chat-window .abacus-client-card,
+.abacus-chat-window .abacus-auth-input,
+.abacus-chat-window .abacus-auth-btn,
+.abacus-chat-window .abacus-logout-btn,
+.abacus-chat-window .abacus-chat-error-banner,
+.abacus-chat-window .abacus-chat-error-banner button,
+.abacus-chat-window .abacus-typing-indicator,
+.abacus-chat-window .abacus-checklist-card,
+.abacus-chat-window .abacus-checklist-row,
+.abacus-chat-window .abacus-check-box,
+.abacus-chat-window .abacus-pill-tag,
+.abacus-chat-window .abacus-chip-btn,
+.abacus-chat-window .abacus-bubble {
+  border-radius: 10px !important;
+}
+
+/* --------------------------------------------------------------------------
+   11. RESPONSIVE OPTIMIZATION (MOBILE 4-SIDED BREATHING ROOM)
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+  #abacus-chatbot-root {
+    bottom: 12px !important;
+    right: 12px !important;
+    left: 12px !important;
+    align-items: center !important;
+    padding: 0 !important;
+  }
+
+  .abacus-sticky-bar {
+    height: 44px;
+    padding: 3px 5px 3px 14px;
+    border-radius: 10px;
+    gap: 10px;
+  }
+
+  .abacus-sticky-sparkle,
+  .abacus-sticky-icon-wrap,
+  #abacus-chatbot-root .abacus-dock-sparkle,
+  #abacus-chatbot-root .abacus-dock-sparkle .abacus-sticky-icon-wrap {
+    width: 22px;
+    height: 22px;
+  }
+
+  .abacus-minimal-chat-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .abacus-sticky-sparkle svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .abacus-sticky-input {
+    font-size: 15px !important;
+  }
+
+  #abacus-chatbot-root .abacus-sticky-btn {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  #abacus-chatbot-root.abacus-open .abacus-sticky-bar-wrapper {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    pointer-events: none !important;
+    overflow: hidden !important;
+  }
+
+  #abacus-chatbot-root.abacus-open .abacus-chat-window {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: calc(100vh - 84px) !important;
+    height: calc(100dvh - 84px) !important;
+    max-height: calc(100vh - 84px) !important;
+    max-height: calc(100dvh - 84px) !important;
+    border-radius: 10px !important;
+    margin-bottom: 0 !important;
+  }
+
+  .abacus-chat-header {
+    padding: 14px 16px 8px 16px !important;
+    min-height: 48px;
+  }
+
+  .abacus-chat-body {
+    padding: 4px 14px 110px 14px !important;
+  }
+
+  #abacus-chatbot-root .abacus-floating-dock-wrap {
+    bottom: 0 !important;
+    padding: 8px 12px 12px 12px !important;
+  }
+
+  .abacus-history-view,
+  .abacus-client-view {
+    padding: 80px 20px 30px 20px !important;
+  }
+}
+
+/* Hide Developer Test Suite Toggle */
+.dev-drawer-toggle,
+#devToggleBtn {
+  display: none !important;
+}
+/* ==========================================================================
+   CONCEPT 5: HOLOGRAPHIC AGENT EXTENSIONS & INLINE LINK FIXES
+   ========================================================================== */
+
+/* Concept 5: Chat Window (Thinking State) */
+.abacus-holo-thinking-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(135deg, rgba(240, 247, 255, 0.95) 0%, rgba(224, 242, 254, 0.85) 100%);
+  border: 1px solid rgba(186, 230, 253, 0.85);
+  border-radius: 16px;
+  padding: 10px 18px 10px 14px;
+  margin: 10px 0 14px 0;
+  max-width: 420px;
+  box-shadow: 0 4px 16px -2px rgba(0, 125, 239, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: abacusThinkingCardFade 0.3s ease-out;
+}
+
+@keyframes abacusThinkingCardFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.abacus-holo-thinking-avatar-wrap {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+
+.abacus-holo-thinking-text-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.abacus-holo-thinking-label {
+  font-size: 13.5px;
+  font-weight: 550;
+  color: #0369a1;
+  letter-spacing: -0.01em;
+}
+
+.abacus-holo-thinking-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.abacus-holo-thinking-dots span {
+  width: 5px;
+  height: 5px;
+  background-color: #0284c7;
+  border-radius: 50%;
+  animation: abacusThinkingDotPulse 1.4s infinite ease-in-out both;
+}
+
+.abacus-holo-thinking-dots span:nth-child(1) { animation-delay: -0.32s; }
+.abacus-holo-thinking-dots span:nth-child(2) { animation-delay: -0.16s; }
+.abacus-holo-thinking-dots span:nth-child(3) { animation-delay: 0s; }
+
+@keyframes abacusThinkingDotPulse {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1.1); opacity: 1; }
+}
+
+/* Inline links in bot messages */
+.abacus-inline-link {
+  color: #007def !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+  font-weight: 550 !important;
+  transition: color 0.15s ease !important;
+}
+
+.abacus-inline-link:hover {
+  color: #0056b3 !important;
+}
+
+/* Suggestion Pill Arrow SVG */
+.abacus-pill-arrow-svg {
+  display: inline-block;
+  vertical-align: middle;
+  color: #007def;
+  transition: transform 0.18s ease;
+}
+
+.abacus-suggestion-pill-item:hover .abacus-pill-arrow-svg {
+  transform: translate(2px, -2px);
+}

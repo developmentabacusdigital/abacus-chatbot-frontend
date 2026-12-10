@@ -1360,10 +1360,10 @@
         personaStage.classList.add(`state-${newState}`);
       }
 
-      // Update Header Holographic Agent Avatar (Concept 5)
+      // Keep Header Holographic Agent Avatar strictly in Idle animation (no thinking switch)
       const headerAvatarBadge = document.getElementById('abacusHeaderAvatarBadge');
-      if (headerAvatarBadge) {
-        headerAvatarBadge.innerHTML = getHolographicAgentSvg(newState, 38);
+      if (headerAvatarBadge && !headerAvatarBadge.querySelector('.abacus-char-avatar-img')) {
+        headerAvatarBadge.innerHTML = getHolographicAgentSvg('idle', 38);
       }
       if (launcherAvatarImg && STATE_CONFIG[newState].launcherSrc) {
         launcherAvatarImg.src = STATE_CONFIG[newState].launcherSrc;
@@ -2277,11 +2277,7 @@
 
     const headerAvatarBadge = document.getElementById('abacusHeaderAvatarBadge');
     if (headerAvatarBadge) {
-      headerAvatarBadge.addEventListener('click', () => {
-        setPersonaState('aha', '💡 Solution discovered!');
-        setTimeout(() => setPersonaState('explaining'), 1400);
-        setTimeout(() => setPersonaState('idle'), 3800);
-      });
+      headerAvatarBadge.setAttribute('title', 'Abacus Assistant');
     }
     if (replayBtn) replayBtn.addEventListener('click', runQuantumStartup);
     if (newChatBtn) newChatBtn.addEventListener('click', startNewConversation);

@@ -199,9 +199,9 @@
   background: #ffffff;
   border: 1.5px solid var(--abc-sticky-border);
   border-radius: 12px;
-  padding: 4px 6px 4px 18px;
+  padding: 4px 6px 4px 14px;
   box-shadow: 0 4px 16px -2px rgba(0, 125, 239, 0.12), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
-  gap: 14px;
+  gap: 16px;
   cursor: text;
   box-sizing: border-box;
   transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
@@ -273,8 +273,8 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
@@ -287,8 +287,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
@@ -310,10 +310,10 @@
 /* 3D Character Avatar on Searchbar Structure */
 .abacus-sticky-brand-logo {
   display: block !important;
-  width: 28px !important;
-  height: 28px !important;
-  max-width: 30px !important;
-  max-height: 30px !important;
+  width: 26px !important;
+  height: 26px !important;
+  max-width: 26px !important;
+  max-height: 26px !important;
   object-fit: contain !important;
   background: transparent !important;
   border: none !important;
@@ -352,7 +352,7 @@
   border: none !important;
   outline: none !important;
   box-shadow: none !important;
-  font-family: var(--abc-font-serif) !important;
+  font-family: var(--abc-font-display) !important;
   font-size: 16.5px !important;
   font-weight: 400 !important;
   color: #4b5563 !important;
@@ -363,19 +363,26 @@
 }
 
 .abacus-sticky-input::placeholder {
-  font-family: var(--abc-font-serif) !important;
+  font-family: var(--abc-font-display) !important;
   color: #555e6d !important;
   opacity: 0.95;
   font-weight: 400;
 }
 
-/* Right Abacus Blue Button with Realistic 3D Paper Airplane */
-#abacus-chatbot-root .abacus-sticky-btn {
+/* Right Sticky Send Button (Clean Transparent Icon, No Background or Animation) */
+#abacus-chatbot-root .abacus-sticky-btn,
+#abacus-chatbot-root .abacus-sticky-btn:hover,
+#abacus-chatbot-root .abacus-sticky-btn:active,
+#abacus-chatbot-root .abacus-sticky-btn.abacus-btn-has-text,
+#abacus-chatbot-root .abacus-sticky-btn.abacus-btn-has-text:hover,
+#abacus-chatbot-root .abacus-sticky-btn.abacus-plane-launching,
+#abacus-chatbot-root .abacus-sticky-btn.abacus-btn-sending {
   width: 36px !important;
   height: 36px !important;
-  background: var(--abc-sticky-btn-bg, #007def) !important;
-  background-image: linear-gradient(135deg, #0088ff 0%, #007def 55%, #0060d0 100%) !important;
-  border-radius: 8px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-radius: 0 !important;
   border: none !important;
   outline: none !important;
   display: flex !important;
@@ -385,41 +392,26 @@
   flex-shrink: 0 !important;
   padding: 0 !important;
   margin: 0 !important;
-  color: #ffffff !important;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
-  box-shadow: 0 2px 8px rgba(0, 125, 239, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.25) inset !important;
+  color: inherit !important;
+  transition: none !important;
+  animation: none !important;
+  transform: none !important;
+  box-shadow: none !important;
+  filter: none !important;
   opacity: 1 !important;
   visibility: visible !important;
   position: relative !important;
   overflow: visible !important;
 }
 
-#abacus-chatbot-root .abacus-sticky-btn:hover {
-  background: var(--abc-sticky-btn-hover, #006fe0) !important;
-  background-image: linear-gradient(135deg, #1aa3ff 0%, #0084ff 55%, #006ae6 100%) !important;
-  transform: scale(1.06) !important;
-  box-shadow: 0 4px 16px rgba(0, 125, 239, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.4) inset !important;
+#abacus-chatbot-root .abacus-sticky-btn::after,
+#abacus-chatbot-root .abacus-sticky-btn.abacus-plane-launching::after,
+#abacus-chatbot-root .abacus-sticky-btn.abacus-btn-sending::after {
+  content: none !important;
+  display: none !important;
+  animation: none !important;
 }
 
-/* Dynamic Active State: when user types in the bar */
-#abacus-chatbot-root .abacus-sticky-btn.abacus-btn-has-text {
-  background: linear-gradient(135deg, #0094ff 0%, #007def 50%, #0056c0 100%) !important;
-  box-shadow: 0 3px 14px rgba(0, 125, 239, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.35) inset !important;
-}
-
-#abacus-chatbot-root .abacus-sticky-btn.abacus-btn-has-text:hover {
-  background: linear-gradient(135deg, #26a8ff 0%, #0088ff 50%, #006ae6 100%) !important;
-  box-shadow: 0 5px 18px rgba(0, 125, 239, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.45) inset !important;
-}
-
-#abacus-chatbot-root .abacus-sticky-btn:active {
-  background: var(--abc-sticky-btn-active, #0056b3) !important;
-  background-image: linear-gradient(135deg, #0066cc 0%, #0052a3 100%) !important;
-  transform: scale(0.92) !important;
-  box-shadow: 0 1px 4px rgba(0, 125, 239, 0.3) !important;
-}
-
-/* Realistic Paper Airplane Icon & Flight Animation */
 #abacus-chatbot-root .abacus-sticky-plane-wrap {
   position: relative !important;
   display: flex !important;
@@ -427,164 +419,34 @@
   justify-content: center !important;
   width: 100% !important;
   height: 100% !important;
+  background: transparent !important;
   pointer-events: none !important;
   user-select: none !important;
 }
 
-#abacus-chatbot-root .abacus-sticky-plane-img {
+#abacus-chatbot-root .abacus-sticky-plane-img,
+#abacus-chatbot-root .abacus-sticky-btn:hover .abacus-sticky-plane-img,
+#abacus-chatbot-root .abacus-sticky-btn:active .abacus-sticky-plane-img,
+#abacus-chatbot-root .abacus-sticky-btn.abacus-btn-has-text .abacus-sticky-plane-img,
+#abacus-chatbot-root .abacus-sticky-btn.abacus-plane-launching .abacus-sticky-plane-img,
+#abacus-chatbot-root .abacus-sticky-btn.abacus-btn-sending .abacus-sticky-plane-img {
   display: block !important;
-  width: 25px !important;
-  height: auto !important;
+  width: 19px !important;
+  height: 19px !important;
+  object-fit: contain !important;
   max-width: none !important;
   pointer-events: none !important;
   user-select: none !important;
-  transform: translate(-0.5px, 0.5px) rotate(0deg) scale(1);
-  transform-origin: center center;
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), filter 0.28s ease, opacity 0.25s ease !important;
-  filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.28)) !important;
-  will-change: transform, filter, opacity;
-  animation: abacus-plane-idle-glide 3.4s ease-in-out infinite !important;
-}
-
-/* 1. Ambient Thermal Drift Hover Animation */
-@keyframes abacus-plane-idle-glide {
-  0%, 100% {
-    transform: translate(-0.5px, 0.5px) rotate(0deg);
-  }
-  50% {
-    transform: translate(-0.5px, -1.8px) rotate(2.5deg);
-    filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.35));
-  }
-}
-
-/* 2. Ready for Launch State (when input has text) */
-#abacus-chatbot-root .abacus-sticky-btn.abacus-btn-has-text .abacus-sticky-plane-img {
-  animation: abacus-plane-ready-pulse 2.2s ease-in-out infinite !important;
-  filter: drop-shadow(0 2px 6px rgba(0, 30, 80, 0.38)) !important;
-}
-
-@keyframes abacus-plane-ready-pulse {
-  0%, 100% {
-    transform: translate(-0.5px, -0.5px) rotate(3deg) scale(1.04);
-  }
-  50% {
-    transform: translate(0px, -2.5px) rotate(5.5deg) scale(1.08);
-    filter: drop-shadow(0 4px 8px rgba(0, 30, 80, 0.45));
-  }
-}
-
-/* 3. Pre-Flight Lift on Hover */
-#abacus-chatbot-root .abacus-sticky-btn:hover .abacus-sticky-plane-img {
-  transform: translate(1px, -2px) rotate(7deg) scale(1.12) !important;
-  filter: drop-shadow(0 4px 9px rgba(15, 23, 42, 0.4)) !important;
+  background: transparent !important;
+  transform: none !important;
+  transition: none !important;
+  filter: none !important;
   animation: none !important;
+  opacity: 0.8 !important;
 }
 
-/* 4. Slingshot Tension on Active Press */
-#abacus-chatbot-root .abacus-sticky-btn:active .abacus-sticky-plane-img {
-  transform: translate(-3px, 3px) rotate(-6deg) scale(0.92) !important;
-  filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.2)) !important;
-  animation: none !important;
-}
-
-/* Wind Slipstream Streak Line */
 #abacus-chatbot-root .abacus-plane-trail-line {
-  position: absolute !important;
-  left: 3px;
-  bottom: 7px;
-  width: 14px;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8));
-  border-radius: 999px;
-  opacity: 0;
-  transform: rotate(-35deg) scaleX(0.2);
-  transform-origin: right center;
-  transition: opacity 0.25s ease, transform 0.25s ease;
-  pointer-events: none;
-}
-
-#abacus-chatbot-root .abacus-sticky-btn:hover .abacus-plane-trail-line {
-  opacity: 0.85;
-  transform: rotate(-35deg) scaleX(1);
-}
-
-/* 5. Supersonic Flight Launch on Send / Submit */
-#abacus-chatbot-root .abacus-sticky-btn.abacus-plane-launching .abacus-sticky-plane-img,
-#abacus-chatbot-root .abacus-sticky-btn.abacus-btn-sending .abacus-sticky-plane-img {
-  animation: abacus-plane-supersonic-launch 0.65s cubic-bezier(0.12, 0.8, 0.32, 1) forwards !important;
-}
-
-@keyframes abacus-plane-supersonic-launch {
-  0% {
-    transform: translate(-0.5px, 0.5px) rotate(0deg) scale(1);
-    opacity: 1;
-  }
-  15% {
-    /* Anticipation recoil */
-    transform: translate(-4px, 4px) rotate(-9deg) scale(0.94);
-    opacity: 1;
-  }
-  40% {
-    /* Lift off & bank */
-    transform: translate(14px, -10px) rotate(14deg) scale(1.12);
-    opacity: 1;
-    filter: drop-shadow(0 6px 14px rgba(0, 125, 239, 0.5));
-  }
-  100% {
-    /* Fly away gracefully into distance */
-    transform: translate(65px, -45px) rotate(24deg) scale(0.38);
-    opacity: 0;
-    filter: drop-shadow(0 10px 24px rgba(0, 125, 239, 0));
-  }
-}
-
-/* Shockwave ring pulse on launch */
-#abacus-chatbot-root .abacus-sticky-btn::after {
-  content: '' !important;
-  position: absolute !important;
-  inset: 0 !important;
-  border-radius: 8px !important;
-  border: 2px solid rgba(255, 255, 255, 0.85) !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-  transform: scale(0.9) !important;
-}
-
-#abacus-chatbot-root .abacus-sticky-btn.abacus-plane-launching::after,
-#abacus-chatbot-root .abacus-sticky-btn.abacus-btn-sending::after {
-  animation: abacus-plane-button-ripple 0.55s ease-out forwards !important;
-}
-
-@keyframes abacus-plane-button-ripple {
-  0% {
-    opacity: 0.95;
-    transform: scale(0.9);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.6);
-  }
-}
-
-/* Launch vapor trail */
-#abacus-chatbot-root .abacus-sticky-btn.abacus-plane-launching .abacus-plane-trail-line,
-#abacus-chatbot-root .abacus-sticky-btn.abacus-btn-sending .abacus-plane-trail-line {
-  animation: abacus-plane-supersonic-trail 0.5s ease-out forwards !important;
-}
-
-@keyframes abacus-plane-supersonic-trail {
-  0% {
-    opacity: 0;
-    transform: rotate(-35deg) scaleX(0.2) translate(0, 0);
-  }
-  30% {
-    opacity: 1;
-    transform: rotate(-35deg) scaleX(1.8) translate(-6px, 4px);
-  }
-  100% {
-    opacity: 0;
-    transform: rotate(-35deg) scaleX(2.8) translate(-22px, 16px);
-  }
+  display: none !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -3768,11 +3630,22 @@
     height: 44px;
     padding: 3px 5px 3px 14px;
     border-radius: 10px;
-    gap: 10px;
+    gap: 14px;
   }
 
   .abacus-sticky-sparkle,
-  .abacus-sticky-icon-wrap,
+  .abacus-sticky-icon-wrap {
+    width: 24px;
+    height: 24px;
+  }
+
+  .abacus-sticky-brand-logo {
+    width: 24px !important;
+    height: 24px !important;
+    max-width: 24px !important;
+    max-height: 24px !important;
+  }
+
   #abacus-chatbot-root .abacus-dock-sparkle,
   #abacus-chatbot-root .abacus-dock-sparkle .abacus-sticky-icon-wrap {
     width: 22px;

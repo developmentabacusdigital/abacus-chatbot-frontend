@@ -742,9 +742,9 @@
               ${getHolographicAgentSvg('idle', 38)}
             </div>
             <div class="abacus-header-titles">
-              <div class="abacus-header-main-title">Abacus Assistant</div>
+              <div class="abacus-header-main-title">Abby</div>
               <div class="abacus-header-sub-caption">
-                <span class="abacus-sub-dot"></span>Here to help you think clearly
+                <span class="abacus-sub-dot"></span>Your Smart Companion
               </div>
             </div>
             <button class="abacus-clean-btn abacus-back-btn" id="abacusBackBtn" title="Back to Chat" aria-label="Back" style="display: none;">
@@ -2252,7 +2252,7 @@
 
     const headerAvatarBadge = document.getElementById('abacusHeaderAvatarBadge');
     if (headerAvatarBadge) {
-      headerAvatarBadge.setAttribute('title', 'Abacus Assistant');
+      headerAvatarBadge.setAttribute('title', 'Abby');
     }
     if (replayBtn) replayBtn.addEventListener('click', runQuantumStartup);
     if (newChatBtn) newChatBtn.addEventListener('click', startNewConversation);

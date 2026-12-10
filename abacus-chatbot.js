@@ -283,51 +283,8 @@
     return `<img src="${ABACUS_LOGO_DATA_URI}" alt="Abacus" width="13" height="11" style="display:inline-block;object-fit:contain;vertical-align:middle;" />`;
   }
 
-  function createDefaultWelcomeMessage() {
-    return {
-      role: 'assistant',
-      author: 'Abacus',
-      content: "Absolutely. Let's make room for meaningful progress and a little breathing space. Here's a gentle structure for your day:",
-      time: "9:41 AM",
-      planCards: [
-        {
-          time: "09:00 â€“ 11:00",
-          icon: "dot",
-          title: "Focus on the big thing",
-          desc: "Choose one milestone. Silence notifications and go deep."
-        },
-        {
-          time: "11:00 â€“ 11:30",
-          icon: "cup",
-          title: "Pause & reset",
-          desc: "Step away, stretch and get some fresh air. You've earned it."
-        },
-        {
-          time: "11:30 â€“ 13:00",
-          icon: "compass",
-          title: "Make steady progress",
-          desc: "Return to your project, then wrap up with a quick review."
-        }
-      ],
-      followUp: "Keep the afternoon lighter for smaller tasks. What time do you usually start, and when is your project due?",
-      suggestions: [
-        "Turn this into a checklist",
-        "Add an afternoon plan",
-        "Tips to stay focused"
-      ]
-    };
-  }
-
   function createDefaultWelcomeMessages() {
-    return [
-      {
-        role: 'user',
-        author: 'Jackie Lee',
-        content: "Help me plan a focused, balanced workday. I have a big project to finish, but I don't want to burn out.",
-        time: "9:41 AM"
-      },
-      createDefaultWelcomeMessage()
-    ];
+    return [];
   }
 
   // --------------------------------------------------------------------------
@@ -1459,8 +1416,8 @@
     let cancelOrbAnimation = null;
 
     if (AppState.messages.length === 0) {
-      AppState.messages = createDefaultWelcomeMessages();
-      AppState.isDemoState = true;
+      AppState.messages = [];
+      AppState.isDemoState = false;
       renderTranscript();
     }
 
@@ -2212,9 +2169,8 @@
           ? sessionRecord.transcript
           : (Array.isArray(sessionRecord.messages) ? sessionRecord.messages : []);
 
-        AppState.messages = loadedMsgs.length > 0
-          ? loadedMsgs
-          : createDefaultWelcomeMessages();
+        AppState.messages = loadedMsgs;
+        AppState.isDemoState = false;
 
         renderTranscript();
         switchView('transcript');
@@ -2238,7 +2194,8 @@
 
     function startNewConversation() {
       AppState.sessionId = null;
-      AppState.messages = createDefaultWelcomeMessages();
+      AppState.messages = [];
+      AppState.isDemoState = false;
       AppState.title = 'Today';
       AppState.suggestions = [];
       AppState.sourceLink = null;

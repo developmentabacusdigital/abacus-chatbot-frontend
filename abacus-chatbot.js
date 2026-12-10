@@ -260,6 +260,20 @@
     `;
   }
 
+  function getBubbleIdleAvatarHtml(size = 22) {
+    return `
+      <div class="abacus-holo-char-badge state-idle" style="width:${size}px;height:${size}px;display:flex;align-items:center;justify-content:center;position:relative;background:transparent;border:none;box-shadow:none;overflow:visible;">
+        <img 
+          src="${assetUrl('abacus-bubble-idle.png')}" 
+          alt="Abacus AI" 
+          class="abacus-char-avatar-img"
+          onerror="this.onerror=null; this.src='${ABACUS_LOGO_DATA_URI}';"
+          style="width:100%;height:100%;object-fit:contain;background:transparent;filter:none;animation:none;transition:none;" 
+        />
+      </div>
+    `;
+  }
+
   // --------------------------------------------------------------------------
   // Default Initial Editorial Welcome Conversation (Exact Match to Reference Screenshot)
   // --------------------------------------------------------------------------
@@ -1360,7 +1374,7 @@
       if (newState === 'idle' && messagesContainer) {
         messagesContainer.querySelectorAll('.abacus-bot-sparkle-avatar[data-answering="true"]').forEach(el => {
           el.removeAttribute('data-answering');
-          el.innerHTML = getHolographicAgentSvg('idle', 22);
+          el.innerHTML = getBubbleIdleAvatarHtml(22);
         });
       }
 
@@ -1747,10 +1761,9 @@
           const isAnsweringMsg = AppState.isAnswering && idx === AppState.messages.length - 1;
           row.innerHTML = `
             <div class="abacus-bot-header-row">
-              <div class="abacus-bot-sparkle-avatar" ${isAnsweringMsg ? 'data-answering="true"' : ''} title="Abacus Holographic Agent">
-                ${getHolographicAgentSvg(isAnsweringMsg ? 'explaining' : 'idle', 22)}
+              <div class="abacus-bot-sparkle-avatar" ${isAnsweringMsg ? 'data-answering="true"' : ''} title="Abacus AI">
+                ${isAnsweringMsg ? getHolographicAgentSvg('explaining', 22) : getBubbleIdleAvatarHtml(22)}
               </div>
-              <span class="abacus-bot-author-name">${escapeHtml(msg.author || 'Abacus')}</span>
               <span class="abacus-bot-author-time">${escapeHtml(msg.time || '9:41 AM')}</span>
             </div>
             <div class="abacus-bubble-bot-card">${cardContent}</div>

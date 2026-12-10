@@ -744,7 +744,7 @@
             <div class="abacus-header-titles">
               <div class="abacus-header-main-title">Abby</div>
               <div class="abacus-header-sub-caption">
-                <span class="abacus-sub-dot"></span>Your Smart Companion
+                <span class="abacus-sub-dot"></span>Your intelligent companion
               </div>
             </div>
             <button class="abacus-clean-btn abacus-back-btn" id="abacusBackBtn" title="Back to Chat" aria-label="Back" style="display: none;">

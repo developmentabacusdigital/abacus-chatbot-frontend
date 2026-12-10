@@ -789,7 +789,7 @@
                   ${getHolographicAgentSvg('thinking', 38)}
                 </div>
                 <div class="abacus-holo-thinking-text-wrap">
-                  <span class="abacus-holo-thinking-label">Thinking....</span>
+                  <span class="abacus-holo-thinking-label">Thinking</span>
                   <div class="abacus-holo-thinking-dots">
                     <span></span><span></span><span></span>
                   </div>

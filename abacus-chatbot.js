@@ -2315,6 +2315,10 @@
       if (!stickyInput) return;
       stopStickyBreathing();
       const text = stickyInput.value.trim();
+      if (!text) {
+        stickyInput.focus();
+        return;
+      }
 
       // Tactile send button & supersonic plane launch feedback
       if (stickyBtn) {
@@ -2327,21 +2331,14 @@
         }, 650);
       }
 
-      if (text) {
-        // Play the Thinking Animation in Blue & White before chat window opens
-        playThinkingThenOpen(text, () => {
-          if (!AppState.isOpen) {
-            openChat();
-          }
-          handleSendMessage(text);
-          stickyInput.value = ''; updateStickyBtnState();
-        });
-      } else {
+      // Play the Thinking Animation in Blue & White before chat window opens
+      playThinkingThenOpen(text, () => {
         if (!AppState.isOpen) {
           openChat();
         }
-        setTimeout(() => chatInput && chatInput.focus(), 250);
-      }
+        handleSendMessage(text);
+        stickyInput.value = ''; updateStickyBtnState();
+      });
     }
 
     if (stickyBtn) {
@@ -2352,9 +2349,63 @@
       });
     }
 
+    const STICKY_PLACEHOLDERS = [
+      'Search our expertise',
+      'Explore digital transformation',
+      'Search digital solutions',
+      'Search our insights',
+      'Discover digital ideas',
+      'Find your answer'
+    ];
+    let stickyPlaceholderIdx = 0;
+    try {
+      const savedIdx = parseInt(localStorage.getItem('abacus_sticky_placeholder_idx'), 10);
+      if (!isNaN(savedIdx) && savedIdx >= 0) {
+        stickyPlaceholderIdx = (savedIdx + 1) % STICKY_PLACEHOLDERS.length;
+      }
+      localStorage.setItem('abacus_sticky_placeholder_idx', String(stickyPlaceholderIdx));
+    } catch (_) {}
+
+    function applyStickyPlaceholder(idx) {
+      if (!stickyInput) return;
+      const nextText = STICKY_PLACEHOLDERS[idx % STICKY_PLACEHOLDERS.length];
+      stickyInput.placeholder = nextText;
+      stickyInput.setAttribute('aria-label', nextText);
+    }
+
+    let placeholderTimer = null;
+    function stopPlaceholderRotation() {
+      if (placeholderTimer) {
+        clearInterval(placeholderTimer);
+        placeholderTimer = null;
+      }
+      if (stickyInput) stickyInput.classList.remove('abacus-placeholder-fading');
+    }
+
+    function startPlaceholderRotation() {
+      stopPlaceholderRotation();
+      if (!stickyInput) return;
+      placeholderTimer = setInterval(() => {
+        if (AppState.isOpen || !stickyInput || stickyInput.value.trim().length > 0 || document.activeElement === stickyInput) {
+          return;
+        }
+        stickyInput.classList.add('abacus-placeholder-fading');
+        setTimeout(() => {
+          if (!stickyInput || stickyInput.value.trim().length > 0) return;
+          stickyPlaceholderIdx = (stickyPlaceholderIdx + 1) % STICKY_PLACEHOLDERS.length;
+          applyStickyPlaceholder(stickyPlaceholderIdx);
+          try { localStorage.setItem('abacus_sticky_placeholder_idx', String(stickyPlaceholderIdx)); } catch (_) {}
+          stickyInput.classList.remove('abacus-placeholder-fading');
+        }, 280);
+      }, 4200);
+    }
+
     function updateStickyBtnState() {
       if (!stickyBtn || !stickyInput) return;
-      if (stickyInput.value.trim().length > 0) {
+      const hasText = stickyInput.value.trim().length > 0;
+      stickyBtn.disabled = !hasText;
+      stickyBtn.setAttribute('aria-disabled', hasText ? 'false' : 'true');
+      if (hasText) {
         stickyBtn.classList.add('abacus-btn-has-text');
       } else {
         stickyBtn.classList.remove('abacus-btn-has-text');
@@ -2362,21 +2413,30 @@
     }
 
     if (stickyInput) {
+      applyStickyPlaceholder(stickyPlaceholderIdx);
+      updateStickyBtnState();
+      startPlaceholderRotation();
+
       // Whenever the user clicks into or focuses the bar to write, stop breathing light
       stickyInput.addEventListener('focus', () => {
         stopStickyBreathing();
+        stopPlaceholderRotation();
         updateStickyBtnState();
       });
 
-      // Typing in the bar keeps breathing light stopped and lights up paper plane
+      // Typing in the bar keeps breathing light stopped and activates send button
       stickyInput.addEventListener('input', () => {
         stopStickyBreathing();
+        stopPlaceholderRotation();
         updateStickyBtnState();
       });
 
-      // When blurring without text, smoothly resume breathing to attract attention
+      // When blurring without text, smoothly resume breathing and placeholder rotation
       stickyInput.addEventListener('blur', () => {
         setTimeout(resumeStickyBreathing, 1200);
+        if (!stickyInput.value.trim()) {
+          startPlaceholderRotation();
+        }
         updateStickyBtnState();
       });
 
@@ -2434,14 +2494,16 @@
         chatInput.style.height = 'auto';
         chatInput.style.height = Math.min(chatInput.scrollHeight || 22, 88) + 'px';
       }
+      const hasChatText = !!(chatInput && chatInput.value.trim().length > 0);
       if (sendBtn) {
         sendBtn.style.display = 'flex';
-        sendBtn.disabled = AppState.isSending;
+        sendBtn.disabled = AppState.isSending || !hasChatText;
       }
       if (micBtn) {
         micBtn.style.display = 'flex';
       }
     }
+    updateComposerControls();
 
     // Web Speech Recognition for Voice Input
     let recognition = null;

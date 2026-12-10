@@ -372,6 +372,11 @@
   color: #555e6d !important;
   opacity: 0.95;
   font-weight: 400;
+  transition: opacity 0.28s ease;
+}
+
+.abacus-sticky-input.abacus-placeholder-fading::placeholder {
+  opacity: 0 !important;
 }
 
 /* Right Sticky Send Button (Clean Transparent Icon, No Background or Animation) */
@@ -398,7 +403,7 @@
   padding: 0 !important;
   margin: 0 !important;
   color: inherit !important;
-  transition: none !important;
+  transition: opacity 0.2s ease !important;
   animation: none !important;
   transform: none !important;
   box-shadow: none !important;
@@ -407,6 +412,12 @@
   visibility: visible !important;
   position: relative !important;
   overflow: visible !important;
+}
+
+#abacus-chatbot-root .abacus-sticky-btn:not(.abacus-btn-has-text),
+#abacus-chatbot-root .abacus-sticky-btn:not(.abacus-btn-has-text):hover {
+  cursor: default !important;
+  pointer-events: none !important;
 }
 
 #abacus-chatbot-root .abacus-sticky-btn::after,
@@ -431,10 +442,7 @@
 
 #abacus-chatbot-root .abacus-sticky-plane-img,
 #abacus-chatbot-root .abacus-sticky-btn:hover .abacus-sticky-plane-img,
-#abacus-chatbot-root .abacus-sticky-btn:active .abacus-sticky-plane-img,
-#abacus-chatbot-root .abacus-sticky-btn.abacus-btn-has-text .abacus-sticky-plane-img,
-#abacus-chatbot-root .abacus-sticky-btn.abacus-plane-launching .abacus-sticky-plane-img,
-#abacus-chatbot-root .abacus-sticky-btn.abacus-btn-sending .abacus-sticky-plane-img {
+#abacus-chatbot-root .abacus-sticky-btn:active .abacus-sticky-plane-img {
   display: block !important;
   width: 19px !important;
   height: 19px !important;
@@ -444,10 +452,17 @@
   user-select: none !important;
   background: transparent !important;
   transform: none !important;
-  transition: none !important;
+  transition: opacity 0.2s ease !important;
   filter: none !important;
   animation: none !important;
-  opacity: 0.8 !important;
+  opacity: 0.22 !important;
+}
+
+#abacus-chatbot-root .abacus-sticky-btn.abacus-btn-has-text .abacus-sticky-plane-img,
+#abacus-chatbot-root .abacus-sticky-btn.abacus-btn-has-text:hover .abacus-sticky-plane-img,
+#abacus-chatbot-root .abacus-sticky-btn.abacus-plane-launching .abacus-sticky-plane-img,
+#abacus-chatbot-root .abacus-sticky-btn.abacus-btn-sending .abacus-sticky-plane-img {
+  opacity: 0.85 !important;
 }
 
 #abacus-chatbot-root .abacus-plane-trail-line {
@@ -3584,6 +3599,16 @@
 
 .abacus-composer-send-circle-btn:active {
   transform: scale(0.94) !important;
+}
+
+.abacus-composer-send-circle-btn:disabled,
+.abacus-composer-send-circle-btn:disabled:hover,
+.abacus-composer-send-circle-btn:disabled:active {
+  opacity: 0.32 !important;
+  cursor: default !important;
+  transform: none !important;
+  box-shadow: none !important;
+  pointer-events: none !important;
 }
 
 /* --------------------------------------------------------------------------

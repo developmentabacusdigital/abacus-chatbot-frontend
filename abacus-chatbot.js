@@ -787,28 +787,17 @@
             <div class="abacus-floating-dock-wrap">
               <div class="abacus-floating-composer-dock" id="abacusComposerDock">
                 <textarea 
-                  rows="2" 
+                  rows="1" 
                   class="abacus-dock-textarea" 
                   id="abacusChatInput" 
-                  placeholder="Ask Abacus anything, or keep the conversation going..."
+                  placeholder="Ask Abacus anything..."
                 ></textarea>
-                <div class="abacus-composer-toolbar">
-                  <div class="abacus-composer-attach-btn" id="abacusAttachBtn" title="Attach a file">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8c94a2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
-                    </svg>
-                    <span>Attach a file</span>
-                  </div>
-                  <div class="abacus-composer-send-group">
-                    <span class="abacus-composer-counter-badge">0</span>
-                    <button class="abacus-composer-send-circle-btn" id="abacusSendBtn" aria-label="Send message" title="Send message">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="12" y1="19" x2="12" y2="5"></line>
-                        <polyline points="5 12 12 5 19 12"></polyline>
-                      </svg>
-                    </button>
-                  </div>
-                </div>
+                <button class="abacus-composer-send-circle-btn" id="abacusSendBtn" aria-label="Send message" title="Send message">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="19" x2="12" y2="5"></line>
+                    <polyline points="5 12 12 5 19 12"></polyline>
+                  </svg>
+                </button>
               </div>
             </div>
           </div>
@@ -1717,23 +1706,13 @@
             `;
           }
 
-          // Action Toolbar (Copy, Thumbs Up, Thumbs Down, Try another approach)
+          // Action Toolbar (Copy, Try another approach)
           const actionsHtml = `
             <div class="abacus-msg-action-toolbar">
               <button class="abacus-msg-action-btn abacus-action-copy" title="Copy response" data-copy-idx="${idx}">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-              </button>
-              <button class="abacus-msg-action-btn abacus-action-thumb-up" title="Helpful">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
-                </svg>
-              </button>
-              <button class="abacus-msg-action-btn abacus-action-thumb-down" title="Not helpful">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h3a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-3"></path>
                 </svg>
               </button>
               <button class="abacus-msg-action-btn abacus-action-retry" title="Try another approach">
@@ -1808,21 +1787,6 @@
               setTimeout(() => { btn.innerHTML = originalHTML; }, 1500);
             } catch (_) {}
           }
-        });
-      });
-
-      // Bind thumbs up/down
-      const thumbUps = messagesContainer.querySelectorAll('.abacus-action-thumb-up');
-      thumbUps.forEach(btn => {
-        btn.addEventListener('click', () => {
-          btn.style.color = '#10b981';
-        });
-      });
-
-      const thumbDowns = messagesContainer.querySelectorAll('.abacus-action-thumb-down');
-      thumbDowns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          btn.style.color = '#ef4444';
         });
       });
 
@@ -2466,9 +2430,9 @@
 
     // Dynamic Composer State (Clean persistent arrow button)
     function updateComposerControls() {
-      const counterBadge = root.querySelector('.abacus-composer-counter-badge');
-      if (counterBadge && chatInput) {
-        counterBadge.textContent = chatInput.value ? String(chatInput.value.length) : '0';
+      if (chatInput) {
+        chatInput.style.height = 'auto';
+        chatInput.style.height = Math.min(chatInput.scrollHeight || 22, 88) + 'px';
       }
       if (sendBtn) {
         sendBtn.style.display = 'flex';

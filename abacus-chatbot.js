@@ -876,7 +876,7 @@
               </div>
               <p class="abacus-privacy-notice">
   We store your data to respond to enquiries and recommend services.
-  <span>Please don't share sensitive or confidential information.</span>
+  Please don't share sensitive or confidential information.
 </p>
             </div>
           </div>

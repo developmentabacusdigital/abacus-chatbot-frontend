@@ -748,7 +748,7 @@
             <div class="abacus-header-titles">
               <div class="abacus-header-main-title">Abby</div>
               <div class="abacus-header-sub-caption">
-                <span class="abacus-sub-dot"></span>Your intelligent companion
+                <span class="abacus-sub-dot"></span>Your Intelligent Companion
               </div>
             </div>
             <button class="abacus-clean-btn abacus-back-btn" id="abacusBackBtn" title="Back to Chat" aria-label="Back" style="display: none;">
@@ -874,6 +874,10 @@
                   </svg>
                 </button>
               </div>
+              <p class="abacus-privacy-notice">
+  We store your data to respond to enquiries and recommend services.
+  <span>Please don't share sensitive or confidential information.</span>
+</p>
             </div>
           </div>
 

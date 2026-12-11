@@ -4061,3 +4061,23 @@
   margin-top: 2px;
 }
 
+
+/* Privacy notice visibility fix */
+#abacus-chatbot-root .abacus-privacy-notice {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 2px 0 0 !important;
+    padding: 0 5px 2px !important;
+    color: #8c94a2 !important;
+    font-size: 9px !important;
+    line-height: 1.3 !important;
+    font-weight: 400 !important;
+    text-align: center !important;
+    white-space: normal !important;
+    pointer-events: auto !important;
+}

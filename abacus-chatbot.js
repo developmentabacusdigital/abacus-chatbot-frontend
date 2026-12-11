@@ -80,6 +80,7 @@
     conversations: [],              // Session records returned by /api/chats
     view: 'transcript',             // 'transcript' | 'history' | 'client-auth'
     isOpen: false,
+    isHistoryExpanded: false,       // Expandable chat history drawer overlay state
     isDemoState: false,
     isSending: false,               // Prevents duplicate submits during flight
     isAnswering: false,             // Tracks active answering phase for avatar animation
@@ -324,7 +325,10 @@
       .replace(/thanks for sharing[!\.]*\s*/gi, '')
       .replace(/thank you for sharing that[!\.]*\s*/gi, '')
       .replace(/(?<=\w)\*(?=\s|$|\.)/g, '')
-      .replace(/\s+/g, ' ')
+      .replace(/\r\n/g, '\n')
+      .replace(/[ \t]+/g, ' ')
+      .replace(/[ \t]*\n[ \t]*/g, '\n')
+      .replace(/\n{3,}/g, '\n\n')
       .trim();
   }
 
@@ -772,33 +776,90 @@
           
           <!-- 1. TRANSCRIPT VIEW (Default with Clean Editorial Timeline) -->
           <div class="abacus-panel-view abacus-active-view" id="abacusTranscriptPanel">
+            <div class="abacus-transcript-stage" id="abacusTranscriptStage">
+              <div class="abacus-chat-body" id="abacusChatBody" role="log" aria-live="polite" aria-atomic="false">
+                <!-- In-Chat Error Banner -->
+                <div class="abacus-chat-error-banner" id="abacusChatErrorBanner" style="display: none;">
+                  <span id="abacusErrorText">Operational error occurred.</span>
+                  <button id="abacusErrorRetryBtn">Retry</button>
+                </div>
 
-            <div class="abacus-chat-body" id="abacusChatBody" role="log" aria-live="polite" aria-atomic="false">
-              <!-- In-Chat Error Banner -->
-              <div class="abacus-chat-error-banner" id="abacusChatErrorBanner" style="display: none;">
-                <span id="abacusErrorText">Operational error occurred.</span>
-                <button id="abacusErrorRetryBtn">Retry</button>
+                <!-- Message Rows Injected Here -->
+                <div id="abacusMessagesContainer" class="abacus-timeline-messages"></div>
+
+                <!-- In-Flight Holographic Thinking State (Concept 5) -->
+                <div class="abacus-holo-thinking-card" id="abacusTypingIndicator" style="display: none;">
+                  <div class="abacus-holo-thinking-avatar-wrap">
+                    ${getHolographicAgentSvg('thinking', 38)}
+                  </div>
+                  <div class="abacus-holo-thinking-text-wrap">
+                    <span class="abacus-holo-thinking-label">Thinking</span>
+                    <div class="abacus-holo-thinking-dots">
+                      <span></span><span></span><span></span>
+                    </div>
+                  </div>
+                </div>
               </div>
 
-              <!-- Message Rows Injected Here -->
-              <div id="abacusMessagesContainer" class="abacus-timeline-messages"></div>
+              <!-- 2. EXPANDABLE CHAT HISTORY DRAWER (Expands upward over chat) -->
+              <div class="abacus-history-drawer" id="abacusHistoryDrawer" aria-hidden="true" role="region" aria-label="Chat History">
+                <div class="abacus-history-view" id="abacusHistoryView">
+                  <div class="abacus-history-topbar">
+                    <div class="abacus-history-heading">
+                      <span>Chat History</span>
+                      <span class="abacus-history-badge" id="abacusHistoryCount">0</span>
+                    </div>
+                    <div class="abacus-history-topbar-actions">
+                      <button class="abacus-history-new-btn" id="abacusNewChatBtn" type="button" title="Start New Chat" aria-label="Start New Chat">
+                        + New Chat
+                      </button>
+                      <button class="abacus-clean-btn" id="abacusHistoryRefreshBtn" type="button" title="Refresh Sessions" aria-label="Refresh Sessions">
+                        ${ICONS.refresh}
+                      </button>
+                    </div>
+                  </div>
 
-              <!-- In-Flight Holographic Thinking State (Concept 5) -->
-              <div class="abacus-holo-thinking-card" id="abacusTypingIndicator" style="display: none;">
-                <div class="abacus-holo-thinking-avatar-wrap">
-                  ${getHolographicAgentSvg('thinking', 38)}
-                </div>
-                <div class="abacus-holo-thinking-text-wrap">
-                  <span class="abacus-holo-thinking-label">Thinking</span>
-                  <div class="abacus-holo-thinking-dots">
-                    <span></span><span></span><span></span>
+                  <!-- History Error State -->
+                  <div class="abacus-view-error" id="abacusHistoryError" style="display: none;">
+                    <span class="abacus-error-msg" id="abacusHistoryErrorText">Unable to load history.</span>
+                    <button class="abacus-retry-btn" id="abacusHistoryRetryBtn" type="button">Try Again</button>
+                  </div>
+
+                  <!-- History Skeletons Loader -->
+                  <div id="abacusHistorySkeleton" style="display: none;" class="abacus-history-list">
+                    <div class="abacus-skeleton-row"></div>
+                    <div class="abacus-skeleton-row"></div>
+                    <div class="abacus-skeleton-row"></div>
+                  </div>
+
+                  <!-- History Session List Container -->
+                  <div class="abacus-history-list" id="abacusHistoryList"></div>
+
+                  <!-- History Empty State -->
+                  <div class="abacus-history-empty" id="abacusHistoryEmpty" style="display: none;">
+                    <div class="abacus-empty-title">No previous conversations yet</div>
+                    <div class="abacus-empty-desc">Your chat transcripts under this browser identity will automatically be preserved here.</div>
+                    <button class="abacus-empty-btn" id="abacusEmptyNewChatBtn" type="button">+ Start New Chat</button>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Floating Pill Composer Dock (Exact Match to User Reference Image) -->
+            <!-- Floating Pill Composer Dock + Slim Upward History Handle -->
             <div class="abacus-floating-dock-wrap">
+              <button
+                class="abacus-history-handle-btn"
+                id="abacusHistoryHandleBtn"
+                type="button"
+                aria-label="Expand chat history"
+                aria-expanded="false"
+                aria-controls="abacusHistoryDrawer"
+                title="Chat History"
+              >
+                <svg class="abacus-history-arrow-svg" width="16" height="9" viewBox="0 0 16 9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M1.75 7.25L7.29289 1.70711C7.68342 1.31658 8.31658 1.31658 8.70711 1.70711L14.25 7.25" stroke="#D8DDE3" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
               <div class="abacus-floating-composer-dock" id="abacusComposerDock">
                 <textarea 
                   rows="1" 
@@ -812,44 +873,6 @@
                     <polyline points="5 12 12 5 19 12"></polyline>
                   </svg>
                 </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- 2. CONVERSATION HISTORY PANEL VIEW (15B) -->
-          <div class="abacus-panel-view" id="abacusHistoryPanel">
-            <div class="abacus-history-view" id="abacusHistoryView">
-              <div class="abacus-history-topbar">
-                <div class="abacus-history-heading">
-                  <span>Previous Conversations</span>
-                  <span class="abacus-history-badge" id="abacusHistoryCount">0</span>
-                </div>
-                <button class="abacus-clean-btn" id="abacusHistoryRefreshBtn" title="Refresh Sessions" aria-label="Refresh Sessions">
-                  ${ICONS.refresh}
-                </button>
-              </div>
-
-              <!-- History Error State -->
-              <div class="abacus-view-error" id="abacusHistoryError" style="display: none;">
-                <span class="abacus-error-msg" id="abacusHistoryErrorText">Unable to load history.</span>
-                <button class="abacus-retry-btn" id="abacusHistoryRetryBtn">Try Again</button>
-              </div>
-
-              <!-- History Skeletons Loader -->
-              <div id="abacusHistorySkeleton" style="display: none;" class="abacus-history-list">
-                <div class="abacus-skeleton-row"></div>
-                <div class="abacus-skeleton-row"></div>
-                <div class="abacus-skeleton-row"></div>
-              </div>
-
-              <!-- History Session List Container -->
-              <div class="abacus-history-list" id="abacusHistoryList"></div>
-
-              <!-- History Empty State -->
-              <div class="abacus-history-empty" id="abacusHistoryEmpty" style="display: none;">
-                <div class="abacus-empty-title">No previous conversations yet</div>
-                <div class="abacus-empty-desc">Your chat transcripts under this browser identity will automatically be preserved here.</div>
-                <button class="abacus-empty-btn" id="abacusEmptyNewChatBtn">+ Start New Chat</button>
               </div>
             </div>
           </div>
@@ -1021,7 +1044,9 @@
     const hudSkip = document.getElementById('abacusHudSkip');
 
     const transcriptPanel = document.getElementById('abacusTranscriptPanel');
-    const historyPanel = document.getElementById('abacusHistoryPanel');
+    const transcriptStage = document.getElementById('abacusTranscriptStage');
+    const historyDrawer = document.getElementById('abacusHistoryDrawer');
+    const historyHandleBtn = document.getElementById('abacusHistoryHandleBtn');
     const clientPanel = document.getElementById('abacusClientPanel');
     const historyList = document.getElementById('abacusHistoryList');
     const historyCount = document.getElementById('abacusHistoryCount');
@@ -1492,18 +1517,40 @@
     }
 
     // ------------------------------------------------------------------------
-    // View Transitions (Transcript, History, Client Portal)
+    // View Transitions & Expandable Chat History Drawer
     // ------------------------------------------------------------------------
+    function setHistoryExpanded(expanded) {
+      const next = Boolean(expanded);
+      AppState.isHistoryExpanded = next;
+
+      if (historyDrawer) {
+        historyDrawer.classList.toggle('abacus-history-open', next);
+        historyDrawer.setAttribute('aria-hidden', next ? 'false' : 'true');
+      }
+      if (historyHandleBtn) {
+        historyHandleBtn.classList.toggle('abacus-expanded', next);
+        historyHandleBtn.setAttribute('aria-expanded', next ? 'true' : 'false');
+        historyHandleBtn.setAttribute('aria-label', next ? 'Collapse chat history' : 'Expand chat history');
+        historyHandleBtn.setAttribute('title', next ? 'Close Chat History' : 'Chat History');
+      }
+      if (transcriptStage) {
+        transcriptStage.classList.toggle('abacus-history-dimmed', next);
+      }
+
+      if (next) {
+        loadHistory();
+      }
+    }
+
     function switchView(viewName) {
       AppState.view = viewName;
 
-      transcriptPanel.classList.remove('abacus-active-view');
-      historyPanel.classList.remove('abacus-active-view');
-      clientPanel.classList.remove('abacus-active-view');
+      if (transcriptPanel) transcriptPanel.classList.remove('abacus-active-view');
+      if (clientPanel) clientPanel.classList.remove('abacus-active-view');
 
-      backBtn.classList.remove('abacus-visible');
-      historyBtn.classList.remove('abacus-active-mode');
-      clientPortalBtn.classList.remove('abacus-active-mode');
+      if (backBtn) backBtn.classList.remove('abacus-visible');
+      if (historyBtn) historyBtn.classList.remove('abacus-active-mode');
+      if (clientPortalBtn) clientPortalBtn.classList.remove('abacus-active-mode');
 
       const titleEl = document.getElementById('abacusHeaderTitle');
       const dateEl = document.getElementById('abacusHeaderDate');
@@ -1514,22 +1561,23 @@
       };
 
       if (viewName === 'transcript') {
-        transcriptPanel.classList.add('abacus-active-view');
+        if (transcriptPanel) transcriptPanel.classList.add('abacus-active-view');
+        setHistoryExpanded(false);
         if (dateEl) dateEl.textContent = formatHeaderDate();
         setTitle('Today');
-        setTimeout(() => chatInput.focus(), 150);
+        setTimeout(() => chatInput && chatInput.focus(), 150);
         scrollToBottom();
       } else if (viewName === 'history') {
-        historyPanel.classList.add('abacus-active-view');
-        historyBtn.classList.add('abacus-active-mode');
-        backBtn.classList.add('abacus-visible');
+        if (transcriptPanel) transcriptPanel.classList.add('abacus-active-view');
+        if (historyBtn) historyBtn.classList.add('abacus-active-mode');
+        setHistoryExpanded(true);
         if (dateEl) dateEl.textContent = 'Conversations';
         setTitle('Conversations');
-        loadHistory();
       } else if (viewName === 'client-auth') {
-        clientPanel.classList.add('abacus-active-view');
-        clientPortalBtn.classList.add('abacus-active-mode');
-        backBtn.classList.add('abacus-visible');
+        setHistoryExpanded(false);
+        if (clientPanel) clientPanel.classList.add('abacus-active-view');
+        if (clientPortalBtn) clientPortalBtn.classList.add('abacus-active-mode');
+        if (backBtn) backBtn.classList.add('abacus-visible');
         if (dateEl) dateEl.textContent = 'Workspace';
         setTitle('Workspace');
       }
@@ -1559,6 +1607,7 @@
 
     function closeChat() {
       AppState.isOpen = false;
+      setHistoryExpanded(false);
       root.classList.remove('abacus-open');
       if (stickyBarWrapper) stickyBarWrapper.style.display = '';
       if (stickyBar) stickyBar.style.display = 'flex';
@@ -1856,6 +1905,10 @@
       const text = (rawText || chatInput.value || '').trim();
       if (!text || AppState.isSending) return;
 
+      if (AppState.isHistoryExpanded) {
+        setHistoryExpanded(false);
+      }
+
       AppState.isSending = true;
       AppState.lastFailedMessage = text;
       hideErrorBanner();
@@ -2066,8 +2119,22 @@
       historyError.style.display = 'none';
 
       try {
-        const raw = await apiGetChats(AppState.sessionId || undefined);
-        const sessions = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.chats) ? raw.chats : []);
+        const raw = await apiGetChats();
+        const sessions = Array.isArray(raw) ? raw.slice() : (raw && Array.isArray(raw.chats) ? raw.chats.slice() : []);
+        if (
+          AppState.sessionId &&
+          AppState.messages.length > 0 &&
+          !sessions.some((s) => (s.session_id || s.id) === AppState.sessionId)
+        ) {
+          const firstUser = AppState.messages.find((m) => m.role === 'user');
+          sessions.unshift({
+            session_id: AppState.sessionId,
+            title: (AppState.title && AppState.title !== 'Today')
+              ? AppState.title
+              : (firstUser && firstUser.content ? firstUser.content.slice(0, 48) : 'Current Conversation'),
+            updated_at: new Date().toISOString()
+          });
+        }
         AppState.conversations = sessions;
         historySkeleton.style.display = 'none';
         historyCount.textContent = AppState.conversations.length;
@@ -2259,10 +2326,18 @@
     if (dockPlusBtn) dockPlusBtn.addEventListener('click', startNewConversation);
     if (emptyNewChatBtn) emptyNewChatBtn.addEventListener('click', startNewConversation);
     if (historyBtn) historyBtn.addEventListener('click', () => switchView('history'));
+    if (historyHandleBtn) {
+      historyHandleBtn.addEventListener('click', () => setHistoryExpanded(!AppState.isHistoryExpanded));
+    }
     if (backBtn) backBtn.addEventListener('click', () => switchView('transcript'));
     if (historyRetryBtn) historyRetryBtn.addEventListener('click', loadHistory);
     if (historyRefreshBtn) historyRefreshBtn.addEventListener('click', loadHistory);
     if (clientPortalBtn) clientPortalBtn.addEventListener('click', () => switchView('client-auth'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && AppState.isOpen && AppState.isHistoryExpanded) {
+        setHistoryExpanded(false);
+      }
+    });
 
     // ------------------------------------------------------------------------
     // Sticky Bar Interactions & Breathing Light Controller

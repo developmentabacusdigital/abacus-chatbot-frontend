@@ -874,7 +874,7 @@
                   </svg>
                 </button>
               </div>
-              <p class="abacus-privacy-notice">Disclaimer: Our responses are AI-generated and may occasionally be inaccurate. We store your data to respond to enquiries and recommend services. Please don't share sensitive or confidential information. By continuing, you acknowledge our Privacy Policy.</p>
+              <p class="abacus-privacy-notice">Disclaimer: Our responses are AI-generated and may occasionally be inaccurate. We store your data to respond to enquiries and recommend services. Please don't share sensitive or confidential information.</p>
             </div>
           </div>
 
